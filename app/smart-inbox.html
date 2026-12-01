@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Inbox · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="smart" data-title="Smart Inbox" data-crumb="Every document that arrived, sorted by type">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Smart Inbox</h2><p>Everything that arrived today, already sorted. Check the sort, then send each document to its desk.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="mbox"><i></i>accounts@demoknit.example · checked 10:05</span>
+        <a class="btn btn-primary" href="upload.html">Upload</a>
+      </div>
+    </div>
+    <div class="rel-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>A <b>free AI model on this computer</b> reads each document and sorts it to the right desk. Nothing leaves the office. Sample data in this mockup.</span></div>
+    <div class="split">
+      <section class="card">
+        <div class="toolbar">
+          <div class="seg" id="ftabs" role="group" aria-label="Filter by type">
+            <button data-f="all" aria-pressed="true">All <span class="mono">10</span></button>
+            <button data-f="bill" aria-pressed="false">Bills <span class="mono">4</span></button>
+            <button data-f="tender" aria-pressed="false">Tenders <span class="mono">2</span></button>
+            <button data-f="resume" aria-pressed="false">CVs <span class="mono">2</span></button>
+            <button data-f="letter" aria-pressed="false">Letters <span class="mono">1</span></button>
+            <button data-f="other" aria-pressed="false">Needs a look <span class="mono">1</span></button>
+          </div>
+        </div>
+        <ul class="doc-list" id="docs" role="listbox" aria-label="Documents"></ul>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample data — fictional senders</span></div>
+      </section>
+      <section class="card sticky" aria-live="polite">
+        <div class="detail" id="detail"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+{
+  const DOCS = [
+    { id: 1, type: "bill", src: "mail", from: "Nodi Trims & Packaging <billing@noditrims.example>", subj: "Bill NTP-1184 for PO-2611-047", file: "NTP-1184.jpg", time: "10:04", conf: 97,
+      facts: [["Supplier", "Nodi Trims & Packaging"], ["Amount", "৳1,74,455.00"], ["PO", "PO-2611-047"], ["Pages", "1 (photo)"]],
+      why: "Mushak-6.3 heading, supplier BIN, line items with qty × rate, VAT 15%.", go: ["review.html", "Check this bill"] },
+    { id: 2, type: "tender", src: "mail", from: "Procurement Cell, Meghna Export Processing Co.", subj: "Invitation for tender: sewing thread, Lot 2", file: "IFT-MEPC-2026-118.pdf", time: "09:52", conf: 94,
+      facts: [["Buyer", "Meghna Export Processing Co."], ["Closes", "9 Dec 2026, 12:00"], ["Security", "2% of quoted value"], ["Pages", "14"]],
+      why: "Words like “Invitation for Tender”, “tender security”, “last date of submission”, a schedule of requirements.", go: ["tenders.html", "Open in Procurement"] },
+    { id: 3, type: "resume", src: "mail", from: "jobs@demoknit.example (forwarded)", subj: "Application: Merchandiser (Knit)", file: "CV_candidate.pdf", time: "09:40", conf: 92,
+      facts: [["Role applied for", "Merchandiser (Knit)"], ["Experience", "3 years stated"], ["Pages", "2"]],
+      why: "Sections “Experience”, “Education”, “Skills”; sent to the jobs address.", go: ["hr.html", "Open in HR"] },
+    { id: 4, type: "bill", src: "upload", from: "Uploaded by Tanvir Hasan", subj: "Shapla Cartons bill SPL/2611/332", file: "scan_0042.pdf", time: "09:31", conf: 96,
+      facts: [["Supplier", "Shapla Cartons Ltd"], ["Amount", "৳88,320.00"], ["PO", "PO-2611-041"], ["Pages", "1 (scan)"]],
+      why: "Supplier BIN, invoice number, VAT line, total in words.", go: ["review.html", "Check this bill"] },
+    { id: 5, type: "letter", src: "mail", from: "Office of the Area Inspector (sample)", subj: "পরিদর্শন সংক্রান্ত চিঠি / Inspection visit notice", file: "letter_1125.pdf", time: "09:15", conf: 89,
+      facts: [["Subject", "Factory inspection visit"], ["Asks for", "Confirmation of date and contact person"], ["Reply by", "3 Dec 2026"]],
+      why: "Formal letter layout in Bangla with a reference number and a reply-by date.", go: ["office.html", "Draft a reply"] },
+    { id: 6, type: "bill", src: "mail", from: "Meghla Chemicals <accounts@meghlachem.example>", subj: "Invoice MCH-0915", file: "MCH-0915.pdf", time: "08:58", conf: 98,
+      facts: [["Supplier", "Meghla Chemicals"], ["Amount", "৳2,41,500.00"], ["Warning", "Same invoice no. received 9 Nov"]],
+      why: "Digital PDF invoice with VAT and BIN.", go: ["inbox.html?f=flagged", "See the duplicate"] },
+    { id: 7, type: "resume", src: "upload", from: "Uploaded by HR", subj: "Walk-in CV (photo)", file: "IMG_2231.jpg", time: "08:44", conf: 81,
+      facts: [["Role applied for", "Not stated"], ["Pages", "1 (phone photo)"]],
+      why: "Looks like a CV, but no role is written. Confidence is lower — please check.", go: ["hr.html", "Open in HR"] },
+    { id: 8, type: "tender", src: "mail", from: "Tender notice digest (sample)", subj: "RFQ: packaging cartons, 3 months supply", file: "RFQ-0047.pdf", time: "08:30", conf: 90,
+      facts: [["Type", "Request for quotation"], ["Closes", "5 Dec 2026"], ["Pages", "3"]],
+      why: "“Request for Quotation”, quantities, delivery schedule, closing date.", go: ["tenders.html", "Open in Procurement"] },
+    { id: 9, type: "bill", src: "mail", from: "Padma Tapes & Elastic", subj: "Bill PT-339", file: "PT-339.pdf", time: "08:12", conf: 95,
+      facts: [["Supplier", "Padma Tapes & Elastic"], ["Amount", "৳67,840.00"], ["Warning", "VAT doesn’t match 15%"]],
+      why: "Bill layout with VAT line and supplier BIN.", go: ["inbox.html?f=flagged", "See why it was flagged"] },
+    { id: 10, type: "other", src: "mail", from: "newsletter@supplier-mart.example", subj: "Year-end offers on hangers and clips", file: "brochure.pdf", time: "07:55", conf: 58,
+      facts: [["Best guess", "Advertisement"], ["Pages", "6"]],
+      why: "No bill, tender, CV or letter structure found. Kagoj isn’t sure — a person decides where this goes.", go: null },
+  ];
+  const TYPE = { bill: ["Bill", "t-bill"], tender: ["Tender", "t-tender"], resume: ["CV", "t-resume"], letter: ["Letter", "t-letter"], other: ["Needs a look", "t-other"] };
+  const icon = (n) => Kagoj.icon(n, 17);
+  const list = document.getElementById("docs"), detail = document.getElementById("detail");
+  let filter = "all", selected = 1;
+
+  function render() {
+    const rows = DOCS.filter((d) => filter === "all" || d.type === filter);
+    list.innerHTML = rows.map((d) => {
+      const [lab, cls] = TYPE[d.type];
+      return `<li class="doc" role="option" tabindex="0" data-id="${d.id}" aria-selected="${d.id === selected}">
+        <span class="src" title="${d.src === "mail" ? "From email" : "Uploaded"}">${icon(d.src === "mail" ? "mail" : "upload")}</span>
+        <div><b>${d.subj}</b><small>${d.from}</small></div>
+        <div class="right"><span class="chip ${cls}">${lab}</span><small>${d.time} · ${d.conf}%</small></div></li>`;
+    }).join("") || '<li class="empty"><b>Nothing here.</b>No documents of this type today.</li>';
+    list.querySelectorAll(".doc").forEach((li) => {
+      const pick = () => { selected = +li.dataset.id; render(); show(); };
+      li.addEventListener("click", pick);
+      li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  function show() {
+    const d = DOCS.find((x) => x.id === selected);
+    if (!d) { detail.innerHTML = '<div class="empty"><b>Pick a document</b>Its summary shows here.</div>'; return; }
+    const [lab, cls] = TYPE[d.type];
+    detail.innerHTML = `
+      <span class="chip ${cls}">${lab}</span>
+      <h3 style="margin-top:10px">${d.subj}</h3>
+      <p class="from">${d.from} · <span class="mono">${d.file}</span></p>
+      <dl class="facts">${d.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+      <div class="sort-why"><b>Why Kagoj sorted it this way (${d.conf}% sure):</b> ${d.why}</div>
+      <div class="detail-actions">
+        ${d.go ? `<a class="btn btn-primary btn-sm" href="${d.go[0]}">${d.go[1]}</a>` : ""}
+        <label class="retype">Wrong type?
+          <select class="input" id="retype" aria-label="Change document type">
+            ${Object.entries(TYPE).map(([k, [l]]) => `<option value="${k}" ${k === d.type ? "selected" : ""}>${l}</option>`).join("")}
+          </select></label>
+      </div>`;
+    document.getElementById("retype").addEventListener("change", (e) => {
+      d.type = e.target.value;
+      d.conf = 100;
+      d.why = "Sorted by a person. In the real product this correction is saved and teaches Kagoj.";
+      render(); show();
+      Kagoj.toast("Type changed (mockup — not saved).");
+    });
+  }
+  document.querySelectorAll("#ftabs button").forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("#ftabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const first = DOCS.find((d) => filter === "all" || d.type === filter);
+    selected = first ? first.id : null;
+    render(); show();
+  }));
+  render(); show();
+}
+</script>
+</body>
+</html>

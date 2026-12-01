@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review NTP-1184 · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="review" data-title="Review bill" data-crumb="Bill inbox / NTP-1184">
+<main class="main">
+  <div class="review">
+    <!-- ORIGINAL DOCUMENT -->
+    <section class="viewer" aria-label="Original bill">
+      <div class="viewer-bar">
+        <span class="chip chip-dim">Original · read-only</span>
+        <span class="mono vb-file">NTP-1184.jpg · page 1 of 1</span>
+        <span class="grow"></span>
+        <button class="icon-btn" id="zoomOut" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <span class="mono" id="zoomVal" style="min-width:40px;text-align:center">100%</span>
+        <button class="icon-btn" id="zoomIn" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="paper-wrap">
+        <div class="paper-scale" id="paperScale">
+          <article class="paper" id="paper" aria-label="Sample supplier bill image">
+            <div class="wm">SAMPLE</div>
+            <div class="p-top">
+              <div>
+                <div class="p-co" data-field="supplier_name">নদী ট্রিমস অ্যান্ড প্যাকেজিং</div>
+                <div class="p-co-en">Nodi Trims &amp; Packaging</div>
+                <div class="p-addr">Plot 14, Konabari, Gazipur · 01700-000000<br><span data-field="supplier_bin">BIN: <b class="mono">004587213-0102</b></span></div>
+              </div>
+              <div class="p-form"><b>মূসক-৬.৩</b><span>Tax invoice · চালানপত্র</span></div>
+            </div>
+            <div class="p-rule"></div>
+            <div class="p-grid">
+              <div class="p-kv"><span>Buyer</span><b>Demo Knit Composite Ltd.</b><div style="font-size:11.5px;color:#6a6157">Kashimpur, Gazipur · <span data-field="buyer_bin">BIN <b class="mono">001122334-0101</b></span></div></div>
+              <div class="p-kv" data-field="invoice_no"><span>Invoice no</span><b class="mono">NTP-1184</b></div>
+              <div class="p-kv" data-field="invoice_date"><span class="bn">তারিখ / Date</span><b class="bn">১৮/১১/২০২৬</b></div>
+              <div class="p-kv" data-field="po_ref"><span>PO ref.</span><b class="hand">PO-2611-047</b></div>
+            </div>
+            <table class="p-table">
+              <thead><tr><th>#</th><th>Description</th><th>Unit</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+              <tbody>
+                <tr data-line="1"><td>1</td><td><span class="bn">পলি ব্যাগ</span> / Poly bag 12×16</td><td>pcs</td><td class="r">10,000</td><td class="r">2.50</td><td class="r">25,000.00</td></tr>
+                <tr data-line="2"><td>2</td><td><span class="bn">কার্টন ৫-প্লাই</span> / Carton 60×40×40</td><td>pcs</td><td class="r">800</td><td class="r">92.00</td><td class="r">73,600.00</td></tr>
+                <tr data-line="3"><td>3</td><td><span class="bn">হ্যাং ট্যাগ</span> / Hang tag, printed</td><td>pcs</td><td class="r">12,000</td><td class="r">1.80</td><td class="r">21,600.00</td></tr>
+                <tr data-line="4"><td>4</td><td><span class="bn">সেলাই সুতা</span> / Sewing thread 40/2</td><td>cone</td><td class="r">150</td><td class="r">210.00</td><td class="r">31,500.00</td></tr>
+              </tbody>
+            </table>
+            <div class="p-sum">
+              <div data-field="subtotal"><span>Subtotal</span><span class="r">1,51,700.00</span></div>
+              <div><span data-field="vat_rate">VAT 15%</span><span class="r" data-field="vat_amount">22,755.00</span></div>
+              <div data-field="discount"><span>Discount</span><span class="r">0.00</span></div>
+              <div class="tot" data-field="grand_total"><span class="bn">সর্বমোট / Total (<span data-field="currency">BDT</span>)</span><span class="bn">১,৭৪,৪৫৫.০০</span></div>
+            </div>
+            <div class="p-words">কথায়: এক লক্ষ চুয়াত্তর হাজার চারশত পঞ্চান্ন টাকা মাত্র</div>
+            <div class="p-stampmark">NODI TRIMS<br>GAZIPUR<br>✦</div>
+            <div class="p-sign"><div>Received by</div><div>Authorised signature</div></div>
+            <div class="locator" id="locator" aria-hidden="true"><span class="locator-tag" id="locatorTag"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRACTED DATA -->
+    <section class="panel" aria-label="Extracted data and checks">
+      <div class="panel-head">
+        <div class="bill-id"><h2>NTP-1184</h2><span class="chip chip-warn" id="statusChip">Needs review</span></div>
+        <div class="bill-sub">Nodi Trims &amp; Packaging · uploaded by Tanvir Hasan · 18 Nov 2026</div>
+        <div class="verdict-box" id="verdict">
+          <span class="verdict-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg></span>
+          <div><b id="verdictTitle">Look here before paying: line 2 is billed above the PO rate.</b><span id="verdictText">8 checks passed · 1 failed · 1 value needs your confirmation</span></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="t-checks" aria-controls="p-checks" aria-selected="true">Checks <span class="n f" id="nFail">1 failed</span></button>
+          <button class="tab" role="tab" id="t-fields" aria-controls="p-fields" aria-selected="false">Fields <span class="n">12</span></button>
+          <button class="tab" role="tab" id="t-lines" aria-controls="p-lines" aria-selected="false">Line items <span class="n">4</span></button>
+          <button class="tab" role="tab" id="t-hist" aria-controls="p-hist" aria-selected="false">History</button>
+          <span class="tab-ink" id="ink"></span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <!-- CHECKS -->
+        <div class="tabpanel" role="tabpanel" id="p-checks" aria-labelledby="t-checks"></div>
+
+        <!-- FIELDS -->
+        <div class="tabpanel" role="tabpanel" id="p-fields" aria-labelledby="t-fields" hidden>
+          <div class="sec-title">Header fields</div>
+          <div id="fields"></div>
+          <p class="hint" style="margin-top:14px">Click a field to see where it came from on the bill. Edits are recorded in History. In v1, every edit re-runs the checks on the server.</p>
+        </div>
+
+        <!-- LINES -->
+        <div class="tabpanel" role="tabpanel" id="p-lines" aria-labelledby="t-lines" hidden>
+          <div class="sec-title">Billed vs purchase order PO-2611-047</div>
+          <div class="table-wrap">
+            <table class="t li-table">
+              <thead><tr><th>#</th><th>Item</th><th class="num">Qty / PO open</th><th class="num">Rate / PO rate</th><th class="num">Amount</th><th></th></tr></thead>
+              <tbody id="lines"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="tabpanel" role="tabpanel" id="p-hist" aria-labelledby="t-hist" hidden>
+          <div class="sec-title">Audit trail</div>
+          <ul class="timeline" id="timeline">
+            <li><b>Tanvir Hasan</b> uploaded <span class="mono">NTP-1184.jpg</span><small>Operator · 2.1 MB · 1 page · original stored read-only</small></li>
+            <li><b>Kagoj</b> read page 1 — no text layer, so OCR (Bangla + English) after image clean-up<small>System</small></li>
+            <li><b>Kagoj</b> extracted 12 fields and 4 line items, ran 10 checks<small>System · 8 passed, 1 warning, 1 failed</small></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <span class="grow">Mockup — your actions here are not saved.</span>
+        <button class="btn btn-quiet" id="btnReply">Draft reply</button>
+        <button class="btn btn-danger" id="btnReject">Reject</button>
+        <button class="btn btn-primary" id="btnApprove">Approve…</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="modal" id="dlg">
+  <form method="dialog">
+    <div class="modal-body">
+      <h3 id="dlgTitle">Approve with exception</h3>
+      <p id="dlgText">R10 failed: line 2 is billed at ৳92.00 against a PO rate of ৳88.00. Approving records your reason in the audit trail.</p>
+      <label class="field-label" for="dlgReason">Reason (required)</label>
+      <textarea class="input" id="dlgReason" placeholder="e.g. New carton rate agreed by purchase manager on 15 Nov, PO amendment to follow"></textarea>
+      <div class="hint" id="dlgHint">At least 10 characters.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn btn-primary" id="dlgOk" value="ok" disabled>Approve with exception</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal wide" id="replyDlg" aria-labelledby="replyTitle">
+  <div class="modal-body">
+    <h3 id="replyTitle">Reply to the supplier</h3>
+    <p>Drafted from the failed check. Edit anything, then send it from Kagoj or copy it into your email.</p>
+    <div class="mail-head"><span>To</span><b>billing@noditrims.example</b><span>Subject</span><input class="input" id="replySubj" value="Bill NTP-1184: carton rate does not match PO-2611-047"></div>
+    <div class="seg lang-seg" role="group" aria-label="Draft language"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="bn">বাংলা</button></div>
+    <textarea class="input" id="replyBody" rows="11" style="min-height:240px;line-height:1.6"></textarea>
+    <p class="hint">In the v1 build a free AI model running on this computer writes this draft. In the mockup it is sample text.</p>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-ghost" type="button" id="replyCopy">Copy text</button>
+    <button class="btn btn-ghost" type="button" id="replyClose">Close</button>
+    <button class="btn btn-primary" type="button" id="replySend">Send</button>
+  </div>
+</dialog>
+
+<script src="../js/shell.js"></script>
+<script src="../js/review.js"></script>
+</body>
+</html>

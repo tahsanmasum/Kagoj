@@ -16,7 +16,7 @@ Key dates from the rulebook: **Dec 4** team registration deadline · **Dec 5** R
 
 ### Sat Nov 28 (today)
 - **Claude:** GSAP scroll-story landing page (dark + light), this workflow, updated repo zip.
-- **You:** create a **new public GitHub repo** (today's date is after Nov 25 — fine), push the zip contents, deploy `frontend/` on Vercel (Root Directory = `frontend`). Check your Mac's RAM. Decide the team (2–4 members, at least one STEM).
+- **You:** create a **new public GitHub repo** (today's date is after Nov 25 — fine), push the zip contents, deploy on Vercel (index.html is at the repository root, no settings needed). Check your Mac's RAM. Decide the team (2–4 members, at least one STEM).
 
 ### Sun Nov 29
 - **Claude:** full-product screens in the mockup — Smart Inbox (mixed documents sorted into Bills / Tenders / Resumes / Letters), connect-mailbox screen, reply-draft composer.

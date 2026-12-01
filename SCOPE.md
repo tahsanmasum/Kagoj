@@ -6,7 +6,7 @@
 > Adding anything requires a new entry in `docs/DECISION_LOG.md` *and* removing something of equal size.
 > This file exists so the team (and any AI assistant) never invents features that were not agreed.
 
-**Product:** Kagoj (কাগজ, "paper") — a GHUM product. *Working name.*
+**Product:** Kagoj (কাগজ, "paper") — a Team REEED product. *Working name.*
 **One job:** read, sort and check the paperwork of every office desk, and draft the replies, so people only decide.
 **One customer:** a mid-size RMG or manufacturing company in Bangladesh: its accounts, procurement, HR and office desks, and the manager over them.
 **Four document types:** supplier bills (Mushak-6.3 or the supplier's own format), tender notices and RFQs, CVs, and letters/notices. Bangla, English or mixed.

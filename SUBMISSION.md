@@ -13,11 +13,25 @@ Do the steps in this order. The deck needs the website and GitHub links, so it c
 
 ---
 
+## 0. Registration form (Step 01 · Team & Track)
+
+| Field | Enter |
+|---|---|
+| Team Name | `REEED` |
+| Problem Category / Track | **Industry & Enterprise Automation** (change it from the default "Agriculture") |
+| Project Title | `Kagoj: AI paperwork automation for every office desk` |
+| Target UN SDG Number | `8.2` |
+| Leader Portal Password | Your own password, at least 8 characters. Keep it safe. |
+
+Kagoj's second target, SDG 16.5, is in the deck and video; the form takes one number, so use 8.2.
+
+---
+
 ## 1. GitHub repo (10 min)
 
 The repo must be **public** and **created on or after Nov 25, 2026**. Make a new one; do not reuse an old repo.
 
-1. Unzip `kagoj-round1.zip`. You get a folder `kagoj/` with `README.md`, `SCOPE.md`, `LICENSE`, `docs/` and `frontend/`.
+1. Unzip `kagoj-round1.zip`. You get a folder `kagoj/`. Inside it, **`index.html` is at the top level** (next to `README.md`, `app/`, `assets/`, `css/`, `js/`, `vendor/`, `docs/`). It must stay there: Vercel only shows the site when `index.html` is at the root of the repo.
 2. Go to github.com → **+** (top right) → **New repository**.
    - Name: `kagoj`
    - Visibility: **Public**
@@ -35,7 +49,9 @@ The repo must be **public** and **created on or after Nov 25, 2026**. Make a new
      git remote add origin https://github.com/tahsanmasum/kagoj.git
      git push -u origin main
      ```
-4. Check: the repo front page shows the README, and `frontend/index.html` exists.
+**Already uploaded an old version (with a `frontend/` folder)?** In the repo, open `frontend/` → **⋯** (top right) → **Delete directory** → commit. Then upload the new files as above. Or in Terminal: `git rm -r frontend`, copy the new files in, `git add . && git commit -m "Move site to repo root" && git push`.
+
+4. Check: the repo front page shows `index.html` in the file list (not inside any folder) and the animated README below it.
 
 **Your GitHub link:** `https://github.com/tahsanmasum/kagoj`
 
@@ -47,26 +63,28 @@ The repo must be **public** and **created on or after Nov 25, 2026**. Make a new
 2. **Add New… → Project** → find `kagoj` → **Import**.
 3. On the configure screen:
    - **Framework Preset:** `Other`
-   - **Root Directory:** click **Edit** → choose **`frontend`** → Continue. *(This is the one setting that matters.)*
+   - **Root Directory:** leave it as `./` (the root). Nothing to change.
    - Build Command, Output Directory, Install Command: leave empty / default.
 4. **Deploy**. Wait about 30 seconds.
 5. Click the preview. You should see the office scene and "Office paperwork, read and sorted in minutes."
-6. Optional nicer address: Project → **Settings → Domains** → edit to `kagoj.vercel.app` (or `kagoj-ghum.vercel.app` if taken).
+6. Your address is already set as `kagoj-reeed.vercel.app`.
 
 **Test before you submit**, in a private/incognito window and on your phone:
 - Landing page scrolls through 9:00 → next morning; the toggle switches dark/light.
 - **Open the demo** → login → pick a role → Dashboard, Smart Inbox, Files, Review, Tenders, CVs, Letters all open.
 
-**Your website link:** `https://kagoj.vercel.app` (or whatever Vercel gives you)
+**Your website link:** `https://kagoj-reeed.vercel.app`
 
-*Backup if Vercel fails:* netlify.com → **Add new site → Deploy manually** → drag the `frontend` folder in.
+*Already made the Vercel project before?* Open it → **Settings → Build and Deployment → Root Directory** → make it empty (`./`) → Save → **Deployments → Redeploy**. Your link **https://kagoj-reeed.vercel.app** will then open the site.
+
+*Backup if Vercel fails:* netlify.com → **Add new site → Deploy manually** → drag the whole `kagoj` folder in.
 
 ## 3. Pitch deck PDF on Google Drive (10 min)
 
 1. Open the **Kagoj pitch deck** (the Slides artifact Claude made). On the last slide, replace
    `[your Vercel link]` and `[your GitHub link]` with your two real links.
    *(Or send Claude the two links and it will put them in and give you a new PDF.)*
-2. Export → **PDF**. It is 7 pages (limit ≤ 7). Name it `Kagoj_Pitch_Deck_TeamGHUM.pdf`.
+2. Export → **PDF**. It is 7 pages (limit ≤ 7). Name it `Kagoj_Pitch_Deck_TeamREEED.pdf`.
 3. Before exporting, confirm the prices on the business slide (Desk ৳5,000/month + ৳15,000 setup, Server ৳20,000/month). They are a **plan to validate in pilots** — change them if your team decided differently, and say the same numbers everywhere.
 4. drive.google.com → **New → File upload** → the PDF.
 5. Right-click the file → **Share** → under *General access* choose **Anyone with the link** → role **Viewer** → **Copy link** → Done.
@@ -77,7 +95,7 @@ The repo must be **public** and **created on or after Nov 25, 2026**. Make a new
 ## 4. Video on YouTube (10 min + processing)
 
 1. studio.youtube.com → **Create → Upload videos** → `Kagoj_Round1_Video_4K.mp4` (2:20, 4K).
-2. **Title:** `Kagoj — office paperwork, finally finished | Team GHUM | Aethermind 2026`
+2. **Title:** `Kagoj — office paperwork, finally finished | Team REEED | Aethermind 2026`
 3. **Description:** paste the text from section 6 below, with your real website and GitHub links in it.
 4. Audience: **No, it's not made for kids**.
 5. **Altered or synthetic content:** the narration is an AI voice. If YouTube asks, answer **Yes** (it is disclosed in the description and on the end card too).
@@ -88,7 +106,7 @@ The repo must be **public** and **created on or after Nov 25, 2026**. Make a new
 
 ## 5. Register and submit
 
-1. Register Team GHUM on the official form **by Dec 4**.
+1. Register Team REEED on the official form **by Dec 4**.
 2. Submit the four links **by Dec 5**:
    - GitHub repo — public
    - Live website (Vercel)
@@ -99,11 +117,11 @@ The repo must be **public** and **created on or after Nov 25, 2026**. Make a new
 ## 6. YouTube description (copy, fill the two links)
 
 ```
-Kagoj (কাগজ, "paper") — Team GHUM · Aethermind 2026 · Industry & Enterprise Automation
+Kagoj (কাগজ, "paper") — Team REEED · Aethermind 2026 · Industry & Enterprise Automation
 
 Kagoj reads the paperwork of every office desk in Bangla and English — bills, tenders, CVs and letters — files each one, checks it and drafts the reply. A person approves every decision. It runs on the office's own computer with a free, open AI model. No paid AI, no cloud, zero software cost.
 
-Live demo (Round 1 frontend mockup, sample data): [YOUR VERCEL LINK]
+Live demo (Round 1 frontend mockup, sample data): https://kagoj-reeed.vercel.app
 Code and docs: [YOUR GITHUB LINK]
 
 0:00 Intro

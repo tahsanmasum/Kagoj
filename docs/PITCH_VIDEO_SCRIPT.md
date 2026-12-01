@@ -2,13 +2,13 @@
 
 **File:** `Kagoj_Round1_Video_4K.mp4` · 3840×2160 · 30 fps · 2:20 (limit 3:00, rulebook §3.3)
 **Style:** logo intro, the problem set and our solution, real scroll of the website in light and dark, then motion graphics with real mockup screenshots, zooms and highlight boxes.
-**Voice:** AI-generated narration, Kokoro TTS (`af_heart`), run locally; Bangla words (Kagoj, taka, Bangla, Bangladesh, GHUM) use Bangla pronunciation. Labelled on the end card and in the YouTube description (§7.2).
+**Voice:** AI-generated narration, Kokoro TTS (`af_heart`), run locally; Bangla words (Kagoj, taka, Bangla, Bangladesh) use Bangla pronunciation. Labelled on the end card and in the YouTube description (§7.2).
 **Music and sound effects:** original, synthesised in Python for this video.
 
 ## Rulebook time plan → this video
 | Rulebook segment | In the video |
 |---|---|
-| Intro: team, product, problem | 0:00–0:43 logo and Team GHUM, the problem set and solution, the problem told on the website |
+| Intro: team, product, problem | 0:00–0:43 logo and Team REEED, the problem set and solution, the problem told on the website |
 | How it works & tech | 0:43–1:33 the frontend in dark, then every desk in the demo |
 | Future plan (build) | 1:33–2:04 Kagoj AI, backend, APIs, database, encrypted servers and data |
 | SDG | 2:04–2:14 |
@@ -16,7 +16,7 @@
 ## Narration and shots
 | Time | Shot | Narration |
 |---|---|---|
-| 0:01 | Logo intro: Kagoj কাগজ, by Team GHUM | We're Team GHUM. And this is Kagoj. |
+| 0:01 | Logo intro: Kagoj কাগজ, by Team REEED | We're Team REEED. And this is Kagoj. |
 | 0:05 | Problem set card → solution card (Kagoj) | This is our problem set: Industry and Enterprise Automation, and slow paperwork in offices and factories. Our solution is Kagoj. A web system that reads, sorts and checks every paper, powered by a free, open AI model that runs inside the office. |
 | 0:23 | Website, light theme: hero, 9:00, 11:00 | Every office in Bangladesh runs on paper. Bills, tenders, CVs and letters, all typed and checked by hand. |
 | 0:31 | 6:00 PM bill paid twice, 8:00 PM deadline | By evening, the pile wins. A bill gets paid twice, and a tender deadline slips. |

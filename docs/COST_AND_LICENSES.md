@@ -5,7 +5,7 @@ Legend — **FOSS**: free & open source · **Free-tier**: free with restrictions
 | Component | Technology | Licence | Type | Cost | Runs locally |
 |---|---|---|---|---|---|
 | Frontend | HTML, CSS, vanilla JS | Web standards | FOSS | ৳0 | Yes |
-| Animation | GSAP 3.13 + ScrollTrigger (vendored in `frontend/vendor/`) | GSAP Standard "No Charge" License | Free but proprietary | ৳0 | Yes |
+| Animation | GSAP 3.13 + ScrollTrigger (vendored in `vendor/`) | GSAP Standard "No Charge" License | Free but proprietary | ৳0 | Yes |
 | Smooth scrolling | Lenis 1.3 (vendored) | MIT | FOSS | ৳0 | Yes |
 | Fonts | Schibsted Grotesk, Noto Sans Bengali, JetBrains Mono, Caveat (Google Fonts) | SIL OFL 1.1 | FOSS | ৳0 | Yes (can self-host) |
 | Backend | Python 3.11+, FastAPI, Uvicorn | PSF / MIT / BSD | FOSS | ৳0 | Yes |

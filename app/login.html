@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="login">
+  <aside class="login-art">
+    <a class="side-brand" href="../index.html" style="padding:0"><img src="../assets/logo-mark.svg" alt="" width="28" height="28"><b>Kagoj</b><small class="bn">কাগজ</small></a>
+    <div>
+      <blockquote>Office paperwork, read and sorted in minutes.</blockquote>
+      <p>Bills, tenders, CVs and letters in Bangla or English. Read on your own computer, checked, and approved by a person.</p>
+    </div>
+    <img class="login-her" src="../assets/story/her-happy.webp" alt="" width="896" height="944">
+    <p style="font-size:12.5px;color:var(--dim)">Round 1 static mockup · Aethermind 2026</p>
+  </aside>
+  <div class="login-form-wrap">
+    <form class="login-card page-enter" id="form" novalidate>
+      <h1>Sign in</h1>
+      <p>Demo Knit Composite Ltd</p>
+      <div class="fg"><label class="field-label" for="email">Work email</label><input class="input" id="email" type="email" autocomplete="username" value="rahima@demoknit.example"></div>
+      <div class="fg"><label class="field-label" for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <div class="fg">
+        <span class="field-label" id="roleLbl">Sign in as (demo)</span>
+        <div class="role-pick" role="group" aria-labelledby="roleLbl">
+          <button type="button" aria-pressed="true" data-go="dashboard.html" data-role="manager"><b>Manager</b><small>Every desk</small></button>
+          <button type="button" aria-pressed="false" data-go="inbox.html" data-role="accounts"><b>Accounts</b><small>Bills</small></button>
+          <button type="button" aria-pressed="false" data-go="tenders.html" data-role="procurement"><b>Procurement</b><small>Tenders</small></button>
+          <button type="button" aria-pressed="false" data-go="hr.html" data-role="hr"><b>HR</b><small>CVs</small></button>
+          <button type="button" aria-pressed="false" data-go="office.html" data-role="office"><b>Office</b><small>Letters</small></button>
+          <button type="button" aria-pressed="false" data-go="admin.html" data-role="admin"><b>Admin</b><small>Settings</small></button>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="login-note">Mockup: no account is checked and nothing is stored. Real sign-in with hashed passwords and role checks on the server arrives in the v1 build.</p>
+    </form>
+  </div>
+<script>
+(function () {
+  let go = "dashboard.html", role = "manager";
+  const btns = document.querySelectorAll(".role-pick button");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    go = b.dataset.go; role = b.dataset.role;
+  }));
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    try { localStorage.setItem("kagoj-role", role); } catch (err) { /* storage unavailable */ }
+    location.href = go;
+  });
+})();
+</script>
+</body>
+</html>

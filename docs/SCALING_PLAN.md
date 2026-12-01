@@ -4,22 +4,22 @@
 
 ## The idea: one codebase, three ways to run it (the ExamFlow model)
 
-ExamFlow scales by keeping individual teachers on GHUM's cloud while institutions run on **their own database**, with manually issued licences and an "expired = no new work, nothing deleted" rule. Kagoj uses the same model, turned around: factories care most about confidential bills, so **self-hosted comes first and cloud comes last**.
+ExamFlow scales by keeping individual teachers on its own cloud while institutions run on **their own database**, with manually issued licences and an "expired = no new work, nothing deleted" rule. Kagoj uses the same model, turned around: factories care most about confidential bills, so **self-hosted comes first and cloud comes last**.
 
 ```mermaid
 flowchart LR
   code["One Kagoj codebase<br/>(same release, same migrations)"]
   code --> desk["Kagoj Desk<br/>1 factory · 1 PC<br/>SQLite · offline"]
   code --> server["Kagoj Server<br/>factory group · own server<br/>PostgreSQL · worker pool"]
-  code --> cloud["Kagoj Cloud (later)<br/>small factories & suppliers<br/>GHUM-hosted · multi-tenant"]
-  lic["GHUM licence file<br/>(signed, works offline)"] -.-> desk & server
+  code --> cloud["Kagoj Cloud (later)<br/>small factories & suppliers<br/>REEED-hosted · multi-tenant"]
+  lic["REEED licence file<br/>(signed, works offline)"] -.-> desk & server
 ```
 
 | Mode | Who | Runs where | Database | Files | OCR capacity | When |
 |---|---|---|---|---|---|---|
 | **Kagoj Desk** | One factory's accounts desk | A PC in the factory | SQLite | Local disk | 1 worker | Pilots, Jan 2027 |
 | **Kagoj Server** | Multi-factory groups | The group's own server / VM | PostgreSQL | Local disk or S3-compatible (MinIO) | N workers | After 3 paying Desk sites |
-| **Kagoj Cloud** | Small factories, suppliers, consultants | GHUM-hosted | PostgreSQL, one DB per tenant or `company_id` isolation | Object storage | Shared worker pool | Only when revenue covers hosting |
+| **Kagoj Cloud** | Small factories, suppliers, consultants | REEED-hosted | PostgreSQL, one DB per tenant or `company_id` isolation | Object storage | Shared worker pool | Only when revenue covers hosting |
 
 The switch between modes is **configuration**, not a fork: `DATABASE_URL`, `STORAGE_BACKEND`, `WORKERS`, `LICENCE_FILE`.
 
@@ -37,7 +37,7 @@ These cost almost nothing to do during the build and are very expensive to add l
 | A4 | **File storage behind one interface** (`save`, `open`, `delete`) with a local-disk backend | Swap in S3-compatible storage for Server/Cloud without touching the pipeline. |
 | A5 | **Document types are config packs, not code** — a pack = fields + bilingual anchors + line-item columns + rule set (YAML) | New workflows (delivery challan, GRN, tender) become a new pack, not a new module. This is how Kagoj grows from one workflow to a platform. |
 | A6 | **Rules and thresholds are per company** in the database, defaults from the pack | Each factory tunes VAT rates, tolerances and blocking rules without a release. |
-| A7 | **Licence check in one place**: a signed licence file (company, mode, bill quota, expiry) verified offline with GHUM's public key | Same as ExamFlow v46: manual licences, no payment gateway. Expired or blocked = **no new uploads; viewing, approving and exporting still work; nothing deleted.** |
+| A7 | **Licence check in one place**: a signed licence file (company, mode, bill quota, expiry) verified offline with REEED's public key | Same as ExamFlow v46: manual licences, no payment gateway. Expired or blocked = **no new uploads; viewing, approving and exporting still work; nothing deleted.** |
 
 Add `docs/DECISION_LOG.md` D10–D12 when these are confirmed.
 
@@ -75,7 +75,7 @@ Measure before scaling: seconds per page and peak RAM per worker go into `OCR_EV
 - **One-command install** for Desk (packaged Python app or Docker) and Server (Docker Compose: API, worker, PostgreSQL).
 - **Backups:** nightly copy of DB + files to a second drive; one-command restore. Test restore at every pilot.
 - **Updates:** versioned releases; migrations run on start; changelog in plain Bangla/English.
-- **GHUM Admin Monitor** (like ExamFlow v47): licences issued, expiry dates, version each site runs. Sites report usage only if they opt in and only when online — counts, never document content.
+- **REEED Admin Monitor** (like ExamFlow v47): licences issued, expiry dates, version each site runs. Sites report usage only if they opt in and only when online — counts, never document content.
 - **Support:** remote session by appointment; error logs that never contain bill text.
 
 ## Go-to-market scaling (no marketing budget)
