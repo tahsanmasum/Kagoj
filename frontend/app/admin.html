@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="admin" data-title="Settings" data-crumb="Users, mailboxes, AI model, licence, backups">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Settings</h2><p>People, mailboxes, the AI model, licence and backups. Everything here runs on this computer.</p></div>
+      <button class="btn btn-primary" aria-disabled="true" data-v1="Saving settings arrives in the v1 build (Dec 11–20). You can try the controls now.">Save changes <span class="chip chip-v1">v1</span></button>
+    </div>
+    <div class="atabs" role="tablist" aria-label="Admin sections">
+      <button class="atab" role="tab" aria-selected="true" aria-controls="a-users" id="t-users">Users &amp; roles</button>
+      <button class="atab" role="tab" aria-selected="false" aria-controls="a-mail" id="t-mail">Mailboxes</button>
+      <button class="atab" role="tab" aria-selected="false" aria-controls="a-ai" id="t-ai">AI model</button>
+      <button class="atab" role="tab" aria-selected="false" aria-controls="a-lic" id="t-lic">Licence</button>
+      <button class="atab" role="tab" aria-selected="false" aria-controls="a-bak" id="t-bak">Backups</button>
+    </div>
+
+    <section class="apanel" role="tabpanel" id="a-users" aria-labelledby="t-users">
+      <div class="card">
+        <div class="table-wrap">
+          <table class="t">
+            <thead><tr><th>Person</th><th>Role</th><th>Can</th><th>Last active</th></tr></thead>
+            <tbody>
+              <tr><td class="sup"><b>Rahima Akter</b><small>rahima@demoknit.example</small></td><td>Office manager</td><td class="why">Sees every desk, approves above ৳1,00,000</td><td>Now</td></tr>
+              <tr><td class="sup"><b>Tanvir Hasan</b><small>tanvir@demoknit.example</small></td><td>Accounts</td><td class="why">Uploads and reviews bills, imports POs</td><td>10:15</td></tr>
+              <tr><td class="sup"><b>Nusrat Jahan</b><small>nusrat@demoknit.example</small></td><td>Procurement</td><td class="why">Tenders, quotations, document checklists</td><td>09:52</td></tr>
+              <tr><td class="sup"><b>Farhan Kabir</b><small>farhan@demoknit.example</small></td><td>HR</td><td class="why">CVs and shortlists for open roles</td><td>09:40</td></tr>
+              <tr><td class="sup"><b>Mitu Rani Das</b><small>mitu@demoknit.example</small></td><td>Office</td><td class="why">Letters, notices and reply drafts</td><td>Yesterday</td></tr>
+              <tr><td class="sup"><b>IT admin</b><small>it@demoknit.example</small></td><td>Admin</td><td class="why">Users, checks, mailboxes, backups</td><td>09:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample people. Each person sees only their own desk; the manager sees all.</span></div>
+      </div>
+    </section>
+
+    <section class="apanel" role="tabpanel" id="a-mail" aria-labelledby="t-mail" hidden>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><div><h2>Connected mailboxes</h2><p>Each mailbox feeds the Smart Inbox; Kagoj sends every document to its desk</p></div></div>
+        <div class="table-wrap">
+          <table class="t">
+            <thead><tr><th>Mailbox</th><th>Usually brings</th><th>Last checked</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="sup"><b>accounts@demoknit.example</b><small>IMAP · every 15 minutes</small></td><td>Bills, statements</td><td>10:05</td><td><span class="chip chip-pass">Connected</span></td></tr>
+              <tr><td class="sup"><b>tenders@demoknit.example</b><small>IMAP · every hour</small></td><td>Tender notices, RFQs</td><td>09:52</td><td><span class="chip chip-pass">Connected</span></td></tr>
+              <tr><td class="sup"><b>jobs@demoknit.example</b><small>IMAP · every hour</small></td><td>CVs</td><td>09:40</td><td><span class="chip chip-pass">Connected</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample mailboxes. The mockup never connects to email.</span></div>
+      </div>
+      <div class="split">
+        <div class="card card-pad">
+          <h2 style="font-family:var(--font-ui);font-size:15px;font-weight:700;margin-bottom:14px">Connect a mailbox</h2>
+          <div class="form-grid">
+            <div class="full"><label class="field-label" for="m-addr">Email address</label><input class="input" id="m-addr" type="email" value="accounts@demoknit.example" autocomplete="off"></div>
+            <div><label class="field-label" for="m-host">Incoming server (IMAP)</label><input class="input" id="m-host" value="imap.gmail.com"></div>
+            <div><label class="field-label" for="m-port">Port</label><input class="input" id="m-port" value="993"></div>
+            <div class="full"><label class="field-label" for="m-pass">App password</label><input class="input" id="m-pass" type="password" placeholder="16-character app password" autocomplete="off">
+              <p class="hint">For Gmail: turn on 2-Step Verification, then create an app password. Your normal password won’t work. It is stored encrypted on this computer only.</p></div>
+            <div><label class="field-label" for="m-every">Check every</label><select class="input" id="m-every"><option>5 minutes</option><option selected>15 minutes</option><option>1 hour</option></select></div>
+          </div>
+          <div class="sec-title">Only bring in mail that</div>
+          <label class="checkline"><input type="checkbox" checked> has an attachment</label>
+          <label class="checkline"><input type="checkbox" checked> comes from a supplier in the PO register</label>
+          <label class="checkline"><input type="checkbox"> has “tender”, “RFQ” or “quotation” in the subject</label>
+          <label class="checkline"><input type="checkbox"> was sent to jobs@…</label>
+          <div class="detail-actions"><button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="Testing a mailbox needs the backend — arrives Dec 11–20. The mockup never connects to email.">Test connection</button></div>
+        </div>
+        <div class="card card-pad">
+          <h2 style="font-family:var(--font-ui);font-size:15px;font-weight:700">What Kagoj does with email</h2>
+          <ul class="checklist" style="margin-top:10px">
+            <li><span class="ck-ic ok">✓</span>Reads new mail on a schedule and pulls in the attachments<span></span></li>
+            <li><span class="ck-ic ok">✓</span>Drafts replies for you to edit<span></span></li>
+            <li><span class="ck-ic no">✕</span>Never sends an email without a person pressing Send<span></span></li>
+            <li><span class="ck-ic no">✕</span>Never sends mail or documents to any outside service<span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="apanel" role="tabpanel" id="a-ai" aria-labelledby="t-ai" hidden>
+      <div class="card card-pad">
+        <h2 style="font-family:var(--font-ui);font-size:15px;font-weight:700;margin-bottom:14px">Local AI model</h2>
+        <dl class="kv">
+          <dt>Status</dt><dd><span class="chip chip-dim">Not installed in the mockup</span></dd>
+          <dt>Where it runs</dt><dd>On this computer, through Ollama. No internet needed after download.</dd>
+          <dt>Where it comes from</dt><dd>A free, open model downloaded once from Hugging Face. No API key, no payment.</dd>
+          <dt>Which model</dt><dd>Chosen during the build after testing on our own documents, and agreed with the team first.</dd>
+          <dt>What it does</dt><dd>Sorts documents to the right desk, writes summaries, scores CVs against your criteria and drafts replies in Bangla or English.</dd>
+          <dt>What it never does</dt><dd>Calculate or approve money, decide on hiring, send email.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="apanel" role="tabpanel" id="a-lic" aria-labelledby="t-lic" hidden>
+      <div class="card card-pad">
+        <dl class="kv">
+          <dt>Edition</dt><dd>Kagoj Desk: one office, one computer, every desk</dd>
+          <dt>Licensed to</dt><dd>Demo Knit Composite Ltd</dd>
+          <dt>Valid until</dt><dd>31 Dec 2027 <span class="chip chip-pass">Active</span></dd>
+          <dt>Documents this month</dt><dd>412 of 2,000</dd>
+          <dt>If the licence ends</dt><dd>New uploads stop. Viewing, approving and exporting keep working. Nothing is deleted.</dd>
+        </dl>
+        <p class="hint" style="margin-top:14px">Sample licence for the mockup.</p>
+      </div>
+    </section>
+
+    <section class="apanel" role="tabpanel" id="a-bak" aria-labelledby="t-bak" hidden>
+      <div class="card card-pad">
+        <dl class="kv">
+          <dt>Last backup</dt><dd>Today 02:00 to the second drive <span class="chip chip-pass">OK</span></dd>
+          <dt>Includes</dt><dd>Database, original documents, settings</dd>
+          <dt>Schedule</dt><dd>Every night at 02:00</dd>
+        </dl>
+        <div class="detail-actions">
+          <button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="Backups arrive in the v1 build.">Back up now</button>
+          <button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="Restore arrives in the v1 build.">Restore…</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+{
+  const tabs = Array.from(document.querySelectorAll(".atab"));
+  function sel(t) {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => sel(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" & e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); sel(n);
+    });
+  });
+  const h = location.hash.replace("#", "");
+  const fromHash = tabs.find((t) => t.id === "t-" + h);
+  if (fromHash) sel(fromHash);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="reports" data-title="Reports" data-crumb="Exports and audit trail">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Reports</h2><p>Every export marks which values a machine read and which a person verified.</p></div>
+    </div>
+
+    <div class="export-grid">
+      <section class="card export"><div class="ft">CSV</div><h3>Approved bills</h3><p>One row per line item, ready for your accounts sheet or ERP import.</p><button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="CSV export arrives in the v1 build (Dec 11–20).">Export CSV <span class="chip chip-v1">v1</span></button></section>
+      <section class="card export"><div class="ft">XLSX</div><h3>Monthly workbook</h3><p>Bills, line items and failed checks on separate sheets.</p><button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="Excel export arrives in the v1 build (Dec 11–20).">Export Excel <span class="chip chip-v1">v1</span></button></section>
+      <section class="card export"><div class="ft">PDF</div><h3>Validation report</h3><p>One page per bill: verdict, all 10 checks, who approved and why.</p><button class="btn btn-quiet btn-sm" aria-disabled="true" data-v1="PDF reports arrive in the v1 build (Dec 11–20). The preview below shows the layout.">Export PDF <span class="chip chip-v1">v1</span></button></section>
+    </div>
+
+    <div class="grid g-2">
+      <section class="card">
+        <div class="card-head"><div><h2>Validation report preview · NTP-1184</h2><p>Nodi Trims &amp; Packaging · ৳1,74,455.00 · approved with exception</p></div><span class="chip chip-pass">Approved · exception</span></div>
+        <div class="rp">
+          <div class="rp-row"><span>Supplier BIN</span><span class="mono">0045872130102</span><span class="src m">Machine · 99%</span></div>
+          <div class="rp-row"><span>Invoice no</span><span class="mono">NTP-1184</span><span class="src m">Machine · 98%</span></div>
+          <div class="rp-row"><span>Invoice date</span><span class="mono">2026-11-18</span><span class="src m">Machine · 95%</span></div>
+          <div class="rp-row"><span>PO ref</span><span class="mono">PO-2611-047</span><span class="src h">Human-verified</span></div>
+          <div class="rp-row"><span>Grand total</span><span class="mono">174,455.00</span><span class="src m">Machine · 97%</span></div>
+          <div class="rp-row"><span>Checks</span><span class="mono">9 passed · 1 failed (R10)</span><span></span></div>
+          <div class="rp-row"><span>Exception</span><span style="color:var(--muted)">“New carton rate agreed by purchase manager on 15 Nov, PO amendment to follow”</span><span class="src h">R. Akter</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h2>Audit trail</h2><p>Who did what, when — never edited</p></div></div>
+        <div class="table-wrap">
+          <table class="t">
+            <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="white-space:nowrap">10:42</td><td>R. Akter</td><td class="why">Approved <b class="mono">SB-8820</b> with exception</td></tr>
+              <tr><td class="mono">10:15</td><td>T. Hasan</td><td class="why">Uploaded 4 bills</td></tr>
+              <tr><td class="mono">09:58</td><td>R. Akter</td><td class="why">Edited invoice date on <b class="mono">AT-7781</b></td></tr>
+              <tr><td class="mono">09:41</td><td>R. Akter</td><td class="why">Rejected <b class="mono">KL-445</b> — PO not in register</td></tr>
+              <tr><td class="mono">09:30</td><td>Admin</td><td class="why">Imported PO register (214 lines)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample data</span></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+</body>
+</html>

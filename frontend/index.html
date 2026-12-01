@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kagoj — office paperwork, read and sorted</title>
+<meta name="description" content="Kagoj reads bills, tenders, CVs and letters in Bangla and English, checks them and drafts replies for accounts, procurement, HR and office desks. It runs on your own computer with free AI.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("kagoj-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- the office scene stays behind the whole page and plays as you scroll -->
+<div class="backdrop" id="stage">
+  <svg class="scene" id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle">
+        <title id="sceneTitle">An office worker at her desk goes from calm to tense, angry and tired as bills, tenders, CVs and letters pile up, until Kagoj sorts everything and she smiles.</title>
+        <defs>
+          <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-wall-a"/><stop offset="1" class="st-wall-b"/></linearGradient>
+          <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" offset="0" stop-color="#8ec9ec"/><stop id="skyBot" offset="1" stop-color="#e3f3fb"/></linearGradient>
+          <linearGradient id="gBeam" x1="1" y1="0" x2="0" y2="1"><stop id="beamA" offset="0" stop-color="#fff2c6" stop-opacity=".9"/><stop offset="1" stop-color="#fff2c6" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gDeskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-desktop-a"/><stop offset="1" class="st-desktop-b"/></linearGradient>
+          <linearGradient id="gDeskFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-deskfront-a"/><stop offset="1" class="st-deskfront-b"/></linearGradient>
+          <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff9a6b" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a6b" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gRedGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff3b5c" stop-opacity=".5"/><stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gLamp" cx="0.5" cy="0" r="0.9"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+          <clipPath id="clipWin"><rect x="930" y="84" width="220" height="250" rx="10"/></clipPath>
+          <clipPath id="clipScreen"><rect x="332" y="242" width="356" height="204" rx="8"/></clipPath>
+        </defs>
+
+        <g id="cam">
+          <!-- room -->
+          <rect x="-1400" y="-1200" width="4000" height="1806" fill="url(#gWall)"/>
+          <path d="M-1400 380H2600" class="s-rail"/>
+          <rect x="-1400" y="600" width="4000" height="1400" class="s-floor"/>
+          <rect x="-1400" y="596" width="4000" height="8" class="s-skirting"/>
+          <path d="M-1400 652H2600M-1400 720H2600M-1400 800H2600" class="s-plank"/>
+
+          <!-- window with the city; the day passes here -->
+          <g id="window" transform="translate(-96 0)">
+          <g clip-path="url(#clipWin)">
+            <rect id="sky" x="930" y="84" width="220" height="250" fill="url(#gSky)"/>
+            <g id="stars" fill="#fff" opacity="0"><circle cx="952" cy="104" r="1.2"/><circle cx="990" cy="122" r="1"/><circle cx="1030" cy="98" r="1.4"/><circle cx="1076" cy="118" r="1"/><circle cx="1122" cy="102" r="1.3"/><circle cx="1140" cy="140" r="1"/><circle cx="1004" cy="150" r="1"/><circle cx="1098" cy="160" r="1.1"/></g>
+            <circle id="sunHalo" cx="1102" cy="132" r="34" fill="#fff3c4" opacity=".35"/>
+            <circle id="sun" cx="1102" cy="132" r="18" fill="#ffe7a1"/>
+            <circle id="moon" cx="1112" cy="124" r="12" fill="#f4eedc" opacity="0"/>
+            <g id="clouds" fill="#fff" opacity=".92">
+              <ellipse cx="972" cy="168" rx="30" ry="10"/><ellipse cx="988" cy="160" rx="18" ry="12"/><ellipse cx="1096" cy="196" rx="24" ry="8"/><ellipse cx="1108" cy="190" rx="14" ry="9"/>
+            </g>
+            <g id="overcast" opacity="0">
+              <ellipse cx="960" cy="112" rx="70" ry="26" fill="#7b8696"/><ellipse cx="1050" cy="100" rx="80" ry="30" fill="#6d7888"/><ellipse cx="1130" cy="118" rx="60" ry="24" fill="#7b8696"/>
+              <ellipse cx="990" cy="140" rx="60" ry="18" fill="#8a95a4"/><ellipse cx="1100" cy="146" rx="70" ry="20" fill="#8a95a4"/>
+            </g>
+            <path d="M930 334V246h26v-30h30v40h20v-62h34v52h24v-34h28v48h22v-24h36v98Z" class="s-city"/>
+            <path d="M930 334V280h40v-16h44v22h36v-12h40v26h60v34Z" class="s-city2"/>
+            <g id="cityLights" fill="#ffd77a" opacity="0">
+              <rect x="964" y="226" width="5" height="6"/><rect x="976" y="244" width="5" height="6"/><rect x="1014" y="206" width="5" height="6"/><rect x="1026" y="226" width="5" height="6"/>
+              <rect x="1062" y="250" width="5" height="6"/><rect x="1090" y="236" width="5" height="6"/><rect x="1120" y="262" width="5" height="6"/><rect x="1018" y="250" width="5" height="6"/>
+            </g>
+          </g>
+          <rect x="930" y="84" width="220" height="250" rx="10" class="s-winframe"/>
+          <path d="M1040 84v250M930 210h220" class="s-winbar"/>
+          <rect x="918" y="332" width="244" height="12" rx="6" class="s-sill"/>
+          </g>
+
+          <!-- tall shelf on the left -->
+          <g id="shelf">
+            <rect x="34" y="130" width="214" height="476" rx="8" class="s-cabinet"/>
+            <rect x="46" y="142" width="190" height="452" rx="4" class="s-cabinet-in"/>
+            <path d="M46 250h190M46 362h190M46 474h190" class="s-shelfline"/>
+            <rect x="58" y="176" width="22" height="72" rx="3" fill="#e0784f"/><rect x="82" y="184" width="20" height="64" rx="3" fill="#6f93c9"/><rect x="104" y="172" width="24" height="76" rx="3" fill="#5fa877"/><rect x="130" y="186" width="20" height="62" rx="3" fill="#d8ad4c"/>
+            <rect x="166" y="204" width="56" height="44" rx="4" class="s-box"/>
+            <rect x="60" y="300" width="70" height="60" rx="4" class="s-box"/><rect x="144" y="292" width="22" height="68" rx="3" fill="#7d8fb3"/><rect x="168" y="300" width="22" height="60" rx="3" fill="#e0784f"/><rect x="192" y="288" width="24" height="72" rx="3" fill="#5fa877"/>
+            <path d="M186 456c0-22 14-34 24-34s24 12 24 34Z" fill="#5fa877"/><path d="M190 472h40l-4-16h-32Z" fill="#c97b55"/>
+            <rect x="60" y="410" width="22" height="62" rx="3" fill="#d8ad4c"/><rect x="84" y="418" width="22" height="54" rx="3" fill="#6f93c9"/>
+          </g>
+
+          <!-- pendant lamp -->
+          <g id="lamp">
+            <path d="M300 0V44" class="s-cord"/>
+            <ellipse id="lampGlow" cx="300" cy="90" rx="260" ry="300" fill="url(#gLamp)" opacity="0"/>
+            <path d="M268 72a32 28 0 0 1 64 0Z" class="s-lampshade"/>
+            <ellipse cx="300" cy="72" rx="32" ry="4" class="s-lampbulb"/><ellipse id="lampOn" cx="300" cy="74" rx="22" ry="5" fill="#fff4cf" opacity="0"/>
+          </g>
+
+          <!-- clock -->
+          <g id="clock">
+            <circle cx="602" cy="116" r="49" class="s-clock-shadow"/>
+            <circle cx="600" cy="110" r="48" class="s-clock-rim"/>
+            <circle cx="600" cy="110" r="43" class="s-clock"/>
+            <g id="ticks"></g>
+            <line id="hourHand" x1="600" y1="110" x2="600" y2="86" class="s-hand" stroke-width="5"/>
+            <line id="minHand" x1="600" y1="110" x2="600" y2="76" class="s-hand-m" stroke-width="3"/>
+            <circle cx="600" cy="110" r="4.5" class="s-dot"/>
+          </g>
+
+          <!-- floor plant -->
+          <g id="plant">
+            <path d="M1135 560C1100 520 1080 470 1094 430C1120 460 1138 510 1135 560Z" fill="#5fae76"/>
+            <path d="M1135 560C1152 508 1180 472 1210 460C1204 504 1174 542 1135 560Z" fill="#3f8659"/>
+            <path d="M1135 560C1126 510 1128 458 1146 416C1162 458 1154 514 1135 560Z" fill="#6bb582"/>
+            <path d="M1135 560C1108 542 1068 536 1048 510C1084 500 1118 526 1135 560Z" fill="#4f9a68"/>
+            <path d="M1100 556h70l-9 52a7 7 0 0 1-7 6h-38a7 7 0 0 1-7-6Z" fill="#c97b55"/>
+          </g>
+
+          <!-- her: five drawings of the same moment, one shown at a time -->
+          <g id="her">
+            <image id="herCalm" class="p-img" href="assets/story/her-calm.webp" x="624.8" y="167.2" width="291.2" height="306.8" preserveAspectRatio="none" opacity="1"/>
+            <image id="herTensed" class="p-img" href="assets/story/her-tensed.webp" x="624.8" y="167.2" width="291.2" height="306.8" preserveAspectRatio="none" opacity="0"/>
+            <image id="herAngry" class="p-img" href="assets/story/her-angry.webp" x="624.8" y="167.2" width="291.2" height="306.8" preserveAspectRatio="none" opacity="0"/>
+            <image id="herSad" class="p-img" href="assets/story/her-sad.webp" x="624.8" y="167.2" width="291.2" height="306.8" preserveAspectRatio="none" opacity="0"/>
+            <image id="herHappy" class="p-img" href="assets/story/her-happy.webp" x="624.8" y="167.2" width="291.2" height="306.8" preserveAspectRatio="none" opacity="0"/>
+          </g>
+
+          <!-- reaction marks beside her head -->
+          <g id="fx" transform="translate(-34 96)">
+            <g id="fxTense" opacity="0" stroke="#4a6fb5" stroke-width="4" stroke-linecap="round"><path d="M858 92l-8 22M872 96l-8 22M886 100l-8 22"/></g>
+            <g id="fxAngry" opacity="0" stroke="#e5484d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M856 88q9 2 9 11M884 88q-9 2-9 11M856 120q9-2 9-11M884 120q-9-2-9-11"/></g>
+            <g id="fxSad" opacity="0" fill="none" stroke="#4a6fb5" stroke-width="3" stroke-linecap="round"><path d="M856 82c16-2 30 2 30 9s-16 9-28 7c-9-2-7-9 5-9c9 0 16 2 14 7s-9 5-14 2M870 104v12M865 118l5 7 5-7"/></g>
+            <g id="fxHappy" opacity="0" fill="#f2b632" transform="translate(40 18)"><path d="M640 104l14 9-3 5-14-8Z"/><path d="M628 130l16 2-1 6-16-2Z"/><path d="M652 82l8 13-5 3-8-12Z"/></g>
+          </g>
+
+          <!-- desk -->
+          <g id="desk">
+            <path d="M110 440H1090L1104 470H96Z" fill="url(#gDeskTop)"/>
+            <rect x="96" y="468" width="1008" height="12" rx="4" class="s-desk-edge"/>
+            <rect x="120" y="480" width="960" height="128" fill="url(#gDeskFront)"/>
+            <path d="M600 486v116" class="s-desk-seam"/>
+          </g>
+
+          <!-- desk things -->
+          <rect x="178" y="436" width="104" height="14" rx="3" class="s-tray"/>
+          <g id="pileA"></g>
+          <g id="pileD"></g>
+          <rect x="1050" y="418" width="22" height="30" rx="4" class="s-pencup"/><path d="M1056 418l-4-16M1064 418l3-18M1060 418l1-20" class="s-pens"/>
+
+          <!-- monitor facing us -->
+          <circle id="glow" cx="470" cy="325" r="240" fill="url(#gGlow)" opacity="0"/>
+          <circle id="redGlow" cx="470" cy="325" r="220" fill="url(#gRedGlow)" opacity="0"/>
+          <g id="monitor">
+            <rect x="458" y="408" width="24" height="36" class="s-mon-stand"/>
+            <ellipse cx="470" cy="448" rx="58" ry="6" class="s-mon-stand"/>
+            <rect x="328" y="238" width="284" height="174" rx="12" class="s-mon"/>
+            <rect x="340" y="250" width="260" height="149" rx="5" class="s-screen"/>
+            <g transform="translate(97.64 73.34) scale(0.73)">
+              <g clip-path="url(#clipScreen)">
+              <g id="scrChaos">
+                <rect x="332" y="242" width="356" height="26" class="sc-bar"/>
+                <circle cx="346" cy="255" r="4" fill="#ff5f57"/><circle cx="360" cy="255" r="4" fill="#febc2e"/><circle cx="374" cy="255" r="4" fill="#28c840"/>
+                <text x="392" y="260" class="sc-title">office_files_FINAL(3).xlsx</text>
+                <g id="grid"></g>
+                <g id="badge"><circle cx="660" cy="290" r="20" fill="#ff3b5c"/><text id="badgeNum" x="660" y="297" class="sc-badge" text-anchor="middle">1</text></g>
+                <g id="alertPaid" opacity="0">
+                  <rect x="360" y="380" width="300" height="48" rx="10" fill="#ff3b5c"/>
+                  <text x="376" y="402" class="sc-alert-t">Paid twice: MCH-0915</text>
+                  <text x="376" y="419" class="sc-alert-s">Same bill sent on 9 Nov and today</text>
+                </g>
+              </g>
+              <!-- Kagoj splash -->
+              <g id="scrSplash" opacity="0">
+                <rect x="332" y="242" width="356" height="204" fill="#140d0a"/>
+                <g transform="translate(480 290) scale(.6)"><path d="M41.8 86.6L65.4 64.2C68.6 65.4 70.4 66.8 72.6 68.9L99.4 95.4Q101 97.4 99 99.8H57.4C55 99.8 53.6 98.9 52 97.4Z" fill="#ff7a4f"/><path d="M0 13.5C0 6 6 0 13.5 0H61.4Q62 0 62 .6V19.4C62 22.3 60.6 25.3 58.4 27.4L32.6 51.6V30.2Q32.6 28.6 31 28.6H16Q14.4 28.6 14.4 30.2V95.8L77.2 39.2C80 36.6 83 35.5 86.2 35.5H95.3Q96.6 35.5 95.7 36.6L30.2 97.8C28.4 99.3 26.8 99.8 24.8 99.8H11C4.8 99.8 0 94.6 0 88.4Z" fill="#ff5a2c"/><path d="M62 0H63.4C65 0 66.4 .8 67.6 2L95.6 30.2Q96.8 31.8 94.8 31.8H72.8C66.9 31.8 62 27 62 21Z" fill="#ffb59c"/></g>
+                <text x="510" y="412" class="sc-splash" text-anchor="middle">Kagoj</text>
+              </g>
+              <!-- after: Kagoj Smart Inbox -->
+              <g id="scrCalm" opacity="0">
+                <rect x="332" y="242" width="356" height="204" class="kc-bg"/>
+                <rect x="332" y="242" width="356" height="30" class="kc-bar"/>
+                <g transform="translate(344 249) scale(.17)"><path d="M41.8 86.6L65.4 64.2C68.6 65.4 70.4 66.8 72.6 68.9L99.4 95.4Q101 97.4 99 99.8H57.4C55 99.8 53.6 98.9 52 97.4Z" fill="#ff7a4f"/><path d="M0 13.5C0 6 6 0 13.5 0H61.4Q62 0 62 .6V19.4C62 22.3 60.6 25.3 58.4 27.4L32.6 51.6V30.2Q32.6 28.6 31 28.6H16Q14.4 28.6 14.4 30.2V95.8L77.2 39.2C80 36.6 83 35.5 86.2 35.5H95.3Q96.6 35.5 95.7 36.6L30.2 97.8C28.4 99.3 26.8 99.8 24.8 99.8H11C4.8 99.8 0 94.6 0 88.4Z" fill="#ff5a2c"/><path d="M62 0H63.4C65 0 66.4 .8 67.6 2L95.6 30.2Q96.8 31.8 94.8 31.8H72.8C66.9 31.8 62 27 62 21Z" fill="#ffb59c"/></g>
+                <text x="364" y="262" class="kc-title">Smart Inbox</text>
+                <text x="678" y="262" class="kc-sub" text-anchor="end">all sorted</text>
+                <g id="rows"></g>
+                <g id="flagRow">
+                  <rect x="344" y="404" width="332" height="32" rx="8" class="kc-flag"/>
+                  <circle cx="358" cy="420" r="5" fill="#ff3b5c"/>
+                  <text x="370" y="424" class="kc-flag-t">NTP-1184: line 2 above PO rate</text>
+                  <rect x="618" y="410" width="50" height="20" rx="10" fill="#ff5a2c"/>
+                  <text x="643" y="424" class="kc-pill" text-anchor="middle">Review</text>
+                </g>
+              </g>
+              <rect id="flash" x="332" y="242" width="356" height="204" fill="#fff" opacity="0"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- keyboard and mouse in front of her -->
+          <rect x="704" y="449" width="114" height="5" rx="2.5" class="s-kbd2"/><path d="M708 449.6h106" class="s-kbdhi"/>
+          <rect x="834" y="448" width="14" height="6" rx="3" class="s-kbd2"/>
+          <!-- laptop on the right of the desk, lid towards us -->
+          <g id="laptop">
+            <path d="M884 386h84a8 8 0 0 1 8 8v52H876v-52a8 8 0 0 1 8-8Z" class="s-lid"/>
+            <path d="M886 392h80" class="s-lidshine"/>
+            <rect x="868" y="446" width="116" height="6" rx="3" class="s-lidbase"/>
+          </g>
+
+          <!-- tea at the end of the day story -->
+          <g id="tea" opacity="0">
+            <path d="M1000 420h30v22a8 8 0 0 1-8 8h-14a8 8 0 0 1-8-8Z" class="s-mug"/>
+            <path d="M1030 426a8 8 0 0 1 0 16" class="s-mug-h" stroke-width="4"/>
+            <path class="steam" d="M1010 412q-5-8 0-15M1021 412q-5-8 0-15" stroke-width="3"/>
+          </g>
+
+          <!-- floor pile in front of the desk -->
+          <g id="pileC"></g>
+
+          <!-- sunlight from the window -->
+          <path id="beam" d="M834 96L1054 96L700 700L280 700Z" fill="url(#gBeam)" opacity="0"/>
+          <!-- evening and night light over the whole room -->
+          <rect id="nightTint" x="-1400" y="-1200" width="4000" height="3200" fill="#24304f" opacity="0"/>
+
+          <!-- flying things -->
+          <g id="mails"></g>
+          <g id="flyers"></g>
+          <g id="sparks"></g>
+        </g>
+      </svg>
+  <div class="veil"></div>
+  <div class="veil-dim" id="veilDim"></div>
+</div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Kagoj, back to top">
+      <img src="assets/logo-mark.svg" alt="" width="26" height="26">
+      <span class="brand-name">Kagoj</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#desks">Desks</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#deploy">Deployment</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm nav-signin" href="app/login.html">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="app/smart-inbox.html">Open the demo</a>
+      <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="story" id="story">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="hero-tag">For offices and factories in Bangladesh</p>
+          <h1><span class="ln">Office paperwork,</span> <span class="ln">read and sorted</span> <span class="ln">in minutes.</span></h1>
+          <p class="hero-sub">Bills, tenders, CVs and letters in Bangla or English. Kagoj reads them, files them, checks them and drafts the reply. Your team approves.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="app/smart-inbox.html">Open the demo</a>
+            <a class="btn btn-ghost" href="#desks">See every desk</a>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">Scroll through a day at the office</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="moment"><div class="wrap"><div class="mcard"><p class="m-time">9:00 AM</p><p class="m-text">The first file of the day.</p></div></div></section>
+    <section class="moment"><div class="wrap"><div class="mcard"><p class="m-time">11:00 AM</p><p class="m-text">Bills, tenders, CVs and letters. All typed in by hand.</p></div></div></section>
+    <section class="moment"><div class="wrap"><div class="mcard m-bad"><p class="m-time">6:00 PM</p><p class="m-text">A bill got paid twice.</p></div></div></section>
+    <section class="moment"><div class="wrap"><div class="mcard"><p class="m-time">8:00 PM</p><p class="m-text">A tender deadline slipped. Still at the desk.</p></div></div></section>
+    <section class="moment"><div class="wrap"><div class="mcard m-good"><p class="m-time">Next morning</p><p class="m-text">Kagoj reads and files everything in seconds.</p></div></div></section>
+    <section class="moment moment-last">
+      <div class="wrap">
+        <aside class="mcard result" aria-label="Example: the Smart Inbox after Kagoj">
+          <p class="m-time">10:15 AM</p>
+          <div class="result-head"><span class="result-id">Smart Inbox</span><span class="chip chip-ok">31 sorted</span></div>
+          <ul class="inbox">
+            <li><i style="background:#e0784f"></i>Bills<b>12</b><em class="bad">1 to review</em></li>
+            <li><i style="background:#6f93c9"></i>Tenders<b>3</b><em>1 due Thursday</em></li>
+            <li><i style="background:#5fa877"></i>CVs<b>14</b><em>5 match</em></li>
+            <li><i style="background:#d8ad4c"></i>Letters<b>2</b><em>Replies drafted</em></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- desks: stacked cards -->
+  <section class="block" id="desks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="split">One workspace for every desk</h2>
+        <p class="lead rise">Each person sees their own documents and their own decisions.</p>
+      </div>
+      <div class="stack">
+        <article class="desk">
+          <div class="desk-copy">
+            <p class="desk-role">Accounts</p>
+            <h3>Bills checked before they are paid.</h3>
+            <p>Every line matched to the purchase order. Duplicates and wrong VAT caught first.</p>
+            <a class="desk-link" href="app/review.html">Open the review screen</a>
+          </div>
+          <div class="desk-ui" aria-hidden="true">
+            <div class="ui-top"><b>NTP-1184</b><span class="tag tag-bad">Needs review</span></div>
+            <div class="ui-row"><span>Poly bag</span><span>৳2.50</span><span class="ok">PO ৳2.50</span></div>
+            <div class="ui-row hot"><span>Carton 5-ply</span><span>৳92.00</span><span class="bad">PO ৳88.00</span></div>
+            <div class="ui-row"><span>Hang tag</span><span>৳1.80</span><span class="ok">PO ৳1.80</span></div>
+            <div class="ui-row"><span>VAT 15%</span><span>৳22,755</span><span class="ok">Correct</span></div>
+          </div>
+        </article>
+        <article class="desk">
+          <div class="desk-copy">
+            <p class="desk-role">Procurement</p>
+            <h3>Tenders read for you.</h3>
+            <p>Deadline, security money and required documents pulled out of every notice.</p>
+            <a class="desk-link" href="app/tenders.html">Open tenders</a>
+          </div>
+          <div class="desk-ui" aria-hidden="true">
+            <div class="ui-top"><b>T-27 Road maintenance, Gazipur</b></div>
+            <div class="ui-kv"><span>Closes</span><b>Thursday, 2:00 PM</b></div>
+            <div class="ui-kv"><span>Security</span><b>৳2,50,000</b></div>
+            <div class="ui-kv"><span>Documents</span><b>7 of 9 ready</b></div>
+            <div class="ui-note bad">Missing: trade licence, tax certificate</div>
+          </div>
+        </article>
+        <article class="desk">
+          <div class="desk-copy">
+            <p class="desk-role">HR</p>
+            <h3>CVs ranked against your criteria.</h3>
+            <p>Names and photos hidden while scoring. You choose who to call.</p>
+            <a class="desk-link" href="app/hr.html">Open HR</a>
+          </div>
+          <div class="desk-ui" aria-hidden="true">
+            <div class="ui-top"><b>Merchandiser, 14 CVs</b><span class="tag">Names hidden</span></div>
+            <div class="ui-bar"><span>Candidate 014</span><i style="--w:86%"></i><b>86</b></div>
+            <div class="ui-bar"><span>Candidate 006</span><i style="--w:79%"></i><b>79</b></div>
+            <div class="ui-bar"><span>Candidate 011</span><i style="--w:71%"></i><b>71</b></div>
+            <div class="ui-bar dim"><span>Candidate 002</span><i style="--w:44%"></i><b>44</b></div>
+          </div>
+        </article>
+        <article class="desk">
+          <div class="desk-copy">
+            <p class="desk-role">Office and management</p>
+            <h3>Letters sorted, replies drafted.</h3>
+            <p>Notices filed by sender and date. Replies drafted in Bangla or English for you to send.</p>
+            <a class="desk-link" href="app/office.html">Open office desk</a>
+          </div>
+          <div class="desk-ui" aria-hidden="true">
+            <div class="ui-top"><b>Notice from DoE</b><span class="tag">Reply due in 3 days</span></div>
+            <div class="ui-draft"><span class="bn">বিষয়: পরিদর্শন প্রতিবেদনের জবাব</span><i></i><i></i><i class="short"></i></div>
+            <div class="ui-actions"><span class="b-ghost">Edit</span><span class="b-main">Approve and send</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="split">How it works</h2></div>
+      <ol class="steps">
+        <li class="card rise"><span class="n">1</span><h3>Collect</h3><p>From the office mailbox or a quick upload.</p></li>
+        <li class="card rise"><span class="n">2</span><h3>Read and file</h3><p>Bangla and English. Every paper named, filed and linked by itself.</p></li>
+        <li class="card rise"><span class="n">3</span><h3>Check</h3><p>Rules you set, each with a plain reason.</p></li>
+        <li class="card rise human"><span class="n">4</span><h3>Approve</h3><p>Kagoj drafts. A person decides.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- checks -->
+  <section class="block" id="checks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="split">Checks that never get tired</h2>
+        <p class="lead rise">Fixed rules, not guesses. A few of them:</p>
+      </div>
+      <ul class="checks">
+        <li class="rise"><span>Accounts</span>Duplicate bill</li>
+        <li class="rise"><span>Accounts</span>Rate above PO</li>
+        <li class="rise"><span>Accounts</span>VAT maths</li>
+        <li class="rise"><span>Procurement</span>Deadline near</li>
+        <li class="rise"><span>Procurement</span>Missing document</li>
+        <li class="rise"><span>HR</span>Required degree</li>
+        <li class="rise"><span>HR</span>Years of experience</li>
+        <li class="rise"><span>Office</span>Reply overdue</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- numbers -->
+  <section class="block" aria-label="The market">
+    <div class="wrap">
+      <div class="stats rise">
+        <div><b>3,300+</b><span>garment factories in Bangladesh alone</span></div>
+        <div><b>83%</b><span>of the country’s exports come from them</span></div>
+        <div><b>$9.40</b><span>average cost to process one invoice by hand</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- security -->
+  <section class="block" id="security">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="split">Your documents stay in the building</h2></div>
+      <div class="grid4">
+        <div class="card rise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Runs on your PC</h3><p>Free, open AI on your own machine. Nothing is sent out.</p></div>
+        <div class="card rise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Roles</h3><p>Each desk sees only its own documents.</p></div>
+        <div class="card rise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10v16H5V8Z"/><path d="M9 4v4H5M9 13h6M9 17h4"/></svg><h3>Audit trail</h3><p>Every change: who, when and what.</p></div>
+        <div class="card rise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>People decide</h3><p>Kagoj never pays, hires or sends on its own.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- deployment -->
+  <section class="block" id="deploy">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="split">One product, three sizes</h2></div>
+      <div class="plans">
+        <div class="card plan plan-main rise"><h3>Desk</h3><p>One office, one computer. Works offline.</p><span>Pilots from January 2027</span></div>
+        <div class="card plan rise"><h3>Server</h3><p>Company groups on their own server.</p><span>Next</span></div>
+        <div class="card plan rise"><h3>Cloud</h3><p>Small offices without a spare computer.</p><span>Later</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block cta-block">
+    <div class="wrap">
+      <div class="cta rise">
+        <h2>Try it on your own paperwork.</h2>
+        <p>We are looking for three pilot offices in Dhaka and Gazipur.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="app/smart-inbox.html">Open the demo</a>
+          <a class="btn btn-ghost" href="app/login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt="" width="22" height="22"><span class="brand-name">Kagoj</span><span class="bn foot-bn">কাগজ</span></a>
+    <nav aria-label="Footer"><a href="app/smart-inbox.html">Demo</a><a href="#desks">Desks</a><a href="#how">How it works</a><a href="#security">Security</a></nav>
+    <p class="foot-note">A GHUM product for Aethermind 2026. Static mockup: all companies, people and figures shown are samples. Market figures: BSS News, Mapped in Bangladesh, Ardent Partners 2025.</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

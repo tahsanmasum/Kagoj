@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="hr" data-title="HR" data-crumb="CV screening">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>HR · Merchandiser (Knit)</h2><p>Kagoj scores CVs only against the criteria you write, and shows the reason for every point. You shortlist. Kagoj never rejects anyone.</p></div>
+    </div>
+    <div class="split">
+      <div class="grid">
+        <div class="privacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pass);flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <div><b>Personal details are hidden while scoring</b>Name, photo, age, gender, religion, marital status and home district are not shown and not used. They appear only after you shortlist.</div></div>
+        <section class="card">
+          <div class="card-head"><div><h2>Candidates</h2><p>14 CVs · sorted by score</p></div></div>
+          <div class="table-wrap">
+            <table class="t" id="cands">
+              <thead><tr><th>Candidate</th><th>Score</th><th>Strongest match</th><th>Check</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample data — no real people</span></div>
+        </section>
+        <section class="card card-pad">
+          <h2 style="font-family:var(--font-ui);font-size:15px;font-weight:700">Your criteria</h2>
+          <p style="color:var(--dim);font-size:12.5px;margin:2px 0 10px">Points out of 100. Change them and the scores change.</p>
+          <div class="crit"><span>Merchandising experience, 2+ years</span><input class="input" type="number" value="40" aria-label="Points for experience"></div>
+          <div class="crit"><span>Knit / garments product knowledge</span><input class="input" type="number" value="25" aria-label="Points for product knowledge"></div>
+          <div class="crit"><span>Writes buyer emails in English</span><input class="input" type="number" value="15" aria-label="Points for English emails"></div>
+          <div class="crit"><span>Excel for costing and follow-up</span><input class="input" type="number" value="10" aria-label="Points for Excel"></div>
+          <div class="crit"><span>Bachelor’s degree</span><input class="input" type="number" value="10" aria-label="Points for degree"></div>
+        </section>
+      </div>
+      <section class="card card-pad sticky" id="detail"></section>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+{
+  const C = [
+    { id: "C-014", score: 82, top: "3 years merchandising at a knit composite factory", check: null,
+      ev: [["Merchandising experience, 2+ years", "40 / 40", "Assistant Merchandiser, knit composite, 2022–2025"], ["Knit / garments product knowledge", "22 / 25", "Handled T-shirt and polo orders; fabric GSM and shrinkage follow-up"], ["Writes buyer emails in English", "10 / 15", "Mentions daily buyer communication; no sample writing attached"], ["Excel for costing", "10 / 10", "Costing sheets and order tracking in Excel"], ["Bachelor’s degree", "0 / 10", "Degree not stated — check in the interview"]] },
+    { id: "C-007", score: 74, top: "Textile engineering degree, 1.5 years experience", check: null,
+      ev: [["Merchandising experience, 2+ years", "28 / 40", "1.5 years as merchandising trainee"], ["Knit / garments product knowledge", "25 / 25", "B.Sc. in Textile Engineering"], ["Writes buyer emails in English", "6 / 15", "Not mentioned"], ["Excel for costing", "5 / 10", "Lists MS Office"], ["Bachelor’s degree", "10 / 10", "B.Sc. stated"]] },
+    { id: "C-021", score: 61, top: "Woven merchandising, 4 years", check: null,
+      ev: [["Merchandising experience, 2+ years", "40 / 40", "4 years, woven shirts"], ["Knit / garments product knowledge", "8 / 25", "Woven only; no knit mentioned"], ["Writes buyer emails in English", "8 / 15", "Buyer meetings mentioned"], ["Excel for costing", "5 / 10", "Not clear"], ["Bachelor’s degree", "0 / 10", "Not stated"]] },
+    { id: "C-003", score: 48, top: "Commercial executive, LC documents", check: "Years of experience not written — read the CV yourself",
+      ev: [["Merchandising experience, 2+ years", "14 / 40", "Commercial role, not merchandising; years unclear"], ["Knit / garments product knowledge", "12 / 25", "Export documents for knit orders"], ["Writes buyer emails in English", "12 / 15", "Bank and buyer correspondence"], ["Excel for costing", "0 / 10", "Not mentioned"], ["Bachelor’s degree", "10 / 10", "BBA stated"]] },
+  ];
+  let sel = "C-014";
+  const tb = document.querySelector("#cands tbody"), det = document.getElementById("detail");
+  function render() {
+    tb.innerHTML = C.map((c) => `<tr class="clickable" tabindex="0" data-id="${c.id}" ${c.id === sel ? 'style="background:var(--accent-soft)"' : ""}>
+      <td><b class="mono">${c.id}</b></td>
+      <td><span class="score">${c.score}</span><div class="bar-s"><i style="width:${c.score}%"></i></div></td>
+      <td class="why">${c.top}</td>
+      <td>${c.check ? `<span class="chip chip-warn">Check</span>` : `<span class="chip chip-dim">—</span>`}</td></tr>`).join("");
+    tb.querySelectorAll("tr").forEach((tr) => {
+      const go = () => { sel = tr.dataset.id; render(); show(); };
+      tr.addEventListener("click", go);
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    });
+  }
+  function show() {
+    const c = C.find((x) => x.id === sel);
+    det.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="font-family:var(--font-display);font-size:24px;font-weight:600">${c.id}</h3><span class="score" style="font-size:30px">${c.score}<small style="font-size:14px;color:var(--dim)"> / 100</small></span></div>
+      <p style="color:var(--dim);font-size:13px;margin:4px 0 16px">Every point comes from a line in the CV.</p>
+      ${c.check ? `<div class="confirm-row" style="margin-bottom:14px"><span>${c.check}</span></div>` : ""}
+      <ul class="evidence">${c.ev.map(([k, pts, q]) => `<li><b>${k}</b><span class="mono">${pts}</span><q>${q}</q></li>`).join("")}</ul>
+      <div class="detail-actions">
+        <button class="btn btn-primary btn-sm" data-v1="Shortlisted. A person always makes this decision; Kagoj only explains the score.">Shortlist</button>
+        <button class="btn btn-quiet btn-sm" data-v1="Kept for later. Kagoj never rejects a candidate on its own.">Keep for later</button>
+      </div>`;
+  }
+  render(); show();
+  document.querySelectorAll(".crit input").forEach((i) => i.addEventListener("change", () => Kagoj.toast("Criteria changed. In the full build every CV is scored again right away.")));
+}
+</script>
+</body>
+</html>

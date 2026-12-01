@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="library" data-title="Files" data-crumb="Every document, filed by itself">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Files</h2><p>Every bill, tender, CV and letter is named, filed and linked to the papers it belongs with. Nobody makes a folder.</p></div>
+    </div>
+
+    <div class="lib-search card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <label class="sr-only" for="q">Search every document</label>
+      <input id="q" type="search" placeholder="Search anything: supplier, BIN, PO, amount, sender, or words inside the paper (বাংলা or English)" autocomplete="off">
+      <span class="lib-count" id="count"></span>
+    </div>
+
+    <div class="lib">
+      <nav class="card lib-tree" aria-label="Folders Kagoj made" id="tree"></nav>
+      <section class="card lib-list-card">
+        <div class="card-head"><div><h2 id="listTitle">All files</h2><p id="listSub">Newest first</p></div></div>
+        <ul class="lib-list" id="list" role="listbox" aria-label="Files"></ul>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample documents · fictional companies and people</span></div>
+      </section>
+      <aside class="card card-pad lib-detail sticky" id="detail" aria-live="polite"></aside>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+{
+  // Sample documents. In the full build each one is filed by the reader and the local AI model.
+  const D = [
+    { id: "b1", desk: "Accounts", type: "Bill", who: "Nodi Trims & Packaging", date: "2026-11-18", ref: "NTP-1184", amt: "৳1,74,455.00", src: "Upload · photo", status: ["Needs review", "chip-warn"],
+      facts: [["Supplier BIN", "004587213-0102"], ["PO", "PO-2611-047"], ["VAT 15%", "৳22,755.00"]], text: "নদী ট্রিমস্ পলি ব্যাগ কার্টন হ্যাং ট্যাগ poly bag carton hang tag",
+      links: ["po1", "r1", "m1"] },
+    { id: "po1", desk: "Accounts", type: "Purchase order", who: "Nodi Trims & Packaging", date: "2026-11-02", ref: "PO-2611-047", amt: "৳1,51,700.00", src: "PO register import", status: ["Open", "chip-dim"],
+      facts: [["Lines", "3"], ["Open qty, carton", "800 pcs"], ["Rate, carton", "৳88.00"]], text: "purchase order carton poly bag", links: ["b1"] },
+    { id: "r1", desk: "Accounts", type: "Reply draft", who: "Nodi Trims & Packaging", date: "2026-11-18", ref: "NTP-1184-R", amt: "", src: "Drafted by Kagoj", status: ["Not sent", "chip-dim"],
+      facts: [["About", "Line 2 above PO rate"], ["Language", "English"]], text: "corrected bill carton rate 88", links: ["b1"] },
+    { id: "m1", desk: "Accounts", type: "Email", who: "Nodi Trims & Packaging", date: "2026-11-18", ref: "accounts@", amt: "", src: "accounts@demoknit.example", status: ["Filed", "chip-pass"],
+      facts: [["Subject", "Bill for PO-2611-047"], ["Attachment", "NTP-1184.jpg"]], text: "please find attached bill", links: ["b1"] },
+    { id: "b2", desk: "Accounts", type: "Bill", who: "Meghla Chemicals", date: "2026-11-17", ref: "MCH-0915", amt: "৳2,41,500.00", src: "accounts@demoknit.example", status: ["Possible duplicate", "chip-fail"],
+      facts: [["Supplier BIN", "002210987-0103"], ["PO", "PO-2610-118"], ["Same as", "MCH-0915 received 9 Nov"]], text: "dyes chemicals reactive", links: ["b2a"] },
+    { id: "b2a", desk: "Accounts", type: "Bill", who: "Meghla Chemicals", date: "2026-11-09", ref: "MCH-0915", amt: "৳2,41,500.00", src: "accounts@demoknit.example", status: ["Paid", "chip-pass"],
+      facts: [["Supplier BIN", "002210987-0103"], ["Paid on", "12 Nov"]], text: "dyes chemicals reactive", links: ["b2"] },
+    { id: "b3", desk: "Accounts", type: "Bill", who: "Shapla Cartons Ltd", date: "2026-11-17", ref: "SPL/2611/332", amt: "৳88,320.00", src: "Upload", status: ["Approved", "chip-pass"],
+      facts: [["Supplier BIN", "001934566-0201"], ["PO", "PO-2611-041"]], text: "carton 5 ply", links: [] },
+    { id: "t1", desk: "Procurement", type: "Tender", who: "Meghna Export Processing Co.", date: "2026-11-29", ref: "IFT-MEPC-2026-118", amt: "Security ৳2,50,000", src: "tenders@demoknit.example", status: ["Closes 9 Dec", "chip-warn"],
+      facts: [["Item", "Sewing thread, Lot 2"], ["Documents", "4 of 6 on file"], ["Submit to", "Procurement Cell"]], text: "invitation for tender sewing thread cones tender security", links: ["q1", "q2"] },
+    { id: "q1", desk: "Procurement", type: "Quotation", who: "Shapla Cartons Ltd", date: "2026-11-27", ref: "RFQ-0047-SC", amt: "৳88.00 / pc", src: "tenders@demoknit.example", status: ["Lowest complete", "chip-pass"],
+      facts: [["RFQ", "RFQ-0047"], ["Delivery", "7 days"], ["Payment", "30 days credit"]], text: "quotation carton 5 ply", links: ["t1"] },
+    { id: "q2", desk: "Procurement", type: "Quotation", who: "Nodi Trims & Packaging", date: "2026-11-27", ref: "RFQ-0047-NT", amt: "৳86.50 / pc", src: "tenders@demoknit.example", status: ["VAT missing", "chip-warn"],
+      facts: [["RFQ", "RFQ-0047"], ["Delivery", "12 days"]], text: "quotation carton", links: ["t1"] },
+    { id: "c1", desk: "HR", type: "CV", who: "Candidate C-014", date: "2026-11-29", ref: "Merchandiser (Knit)", amt: "Score 82 / 100", src: "jobs@demoknit.example", status: ["Shortlist?", "chip-info"],
+      facts: [["Opening", "Merchandiser (Knit)"], ["Experience", "3 years"], ["Personal details", "Hidden while scoring"]], text: "merchandising knit composite costing excel buyer emails", links: [] },
+    { id: "c2", desk: "HR", type: "CV", who: "Candidate C-007", date: "2026-11-28", ref: "Merchandiser (Knit)", amt: "Score 74 / 100", src: "Upload · photo", status: ["Scored", "chip-dim"],
+      facts: [["Opening", "Merchandiser (Knit)"], ["Experience", "1.5 years"]], text: "textile engineering merchandising", links: [] },
+    { id: "l1", desk: "Office", type: "Letter", who: "Area Inspector (sample)", date: "2026-11-28", ref: "1125", amt: "", src: "Upload · scan", status: ["Reply by 3 Dec", "chip-warn"],
+      facts: [["About", "Inspection visit"], ["Language", "Bangla"]], text: "পরিদর্শন সংক্রান্ত চিঠি inspection visit", links: ["l1r"] },
+    { id: "l1r", desk: "Office", type: "Reply draft", who: "Area Inspector (sample)", date: "2026-11-29", ref: "1125-R", amt: "", src: "Drafted by Kagoj", status: ["Not sent", "chip-dim"],
+      facts: [["Language", "বাংলা and English"]], text: "পরিদর্শনের তারিখ নিশ্চিতকরণ", links: ["l1"] },
+    { id: "l2", desk: "Office", type: "Email", who: "Buyer compliance team (sample)", date: "2026-11-29", ref: "BA-77", amt: "", src: "accounts@demoknit.example", status: ["Reply by 5 Dec", "chip-warn"],
+      facts: [["About", "Social audit schedule"]], text: "social audit schedule", links: [] },
+  ];
+  const byId = Object.fromEntries(D.map((d) => [d.id, d]));
+  const slug = (s) => s.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const fileName = (d) => `${d.date}_${slug(d.who).slice(0, 22)}_${slug(d.type)}_${slug(d.ref)}`;
+  const month = (d) => new Date(d.date + "T00:00").toLocaleString("en-GB", { month: "short", year: "numeric" });
+
+  let path = [], q = "", sel = null;
+  const $ = (s) => document.querySelector(s);
+
+  // folder tree: desk → type → company / sender (Kagoj builds this from what it read)
+  function buildTree() {
+    const t = {};
+    D.forEach((d) => { ((t[d.desk] ||= {})[d.type] ||= {})[d.who] = ((t[d.desk][d.type][d.who]) || 0) + 1; });
+    const n = (o) => typeof o === "number" ? o : Object.values(o).reduce((a, v) => a + n(v), 0);
+    const btn = (p, label, count, lvl) => `<button class="lt-row lvl${lvl}" data-p="${p.join("|")}" aria-pressed="${path.join("|") === p.join("|")}"><span>${label}</span><small>${count}</small></button>`;
+    let h = btn([], "All files", D.length, 0);
+    Object.entries(t).forEach(([desk, types]) => {
+      h += btn([desk], desk, n(types), 1);
+      if (path[0] !== desk) return;
+      Object.entries(types).forEach(([type, whos]) => {
+        h += btn([desk, type], type, n(whos), 2);
+        if (path[1] !== type) return;
+        Object.entries(whos).forEach(([who, c]) => { h += btn([desk, type, who], who, c, 3); });
+      });
+    });
+    $("#tree").innerHTML = h;
+  }
+
+  function matches(d) {
+    if (path[0] && d.desk !== path[0]) return false;
+    if (path[1] && d.type !== path[1]) return false;
+    if (path[2] && d.who !== path[2]) return false;
+    if (!q) return true;
+    const hay = [d.who, d.type, d.ref, d.amt, d.src, d.text, d.date, ...d.facts.flat()].join(" ").toLowerCase();
+    return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+  }
+
+  function renderList() {
+    const rows = D.filter(matches).sort((a, b) => b.date.localeCompare(a.date));
+    $("#listTitle").textContent = path.length ? path[path.length - 1] : "All files";
+    $("#listSub").textContent = q ? `Matching “${q}”` : "Newest first";
+    $("#count").textContent = `${rows.length} of ${D.length}`;
+    $("#list").innerHTML = rows.length ? rows.map((d) => `
+      <li><button class="lib-row" role="option" aria-selected="${sel === d.id}" data-id="${d.id}">
+        <span class="lib-ic t-${d.desk.toLowerCase()}">${d.type.slice(0, 1)}</span>
+        <span class="lib-main"><b>${d.who}</b><small class="mono">${fileName(d)}</small></span>
+        <span class="lib-side"><span class="chip ${d.status[1]}">${d.status[0]}</span><small>${month(d)}</small></span>
+      </button></li>`).join("") : `<li class="lib-empty">Nothing matches. Try a supplier name, a PO number or a word from the paper.</li>`;
+  }
+
+  function renderDetail() {
+    const d = byId[sel];
+    if (!d) { $("#detail").innerHTML = `<p class="lib-hint">Pick a file to see what Kagoj read from it and the papers it belongs with.</p>`; return; }
+    const linked = d.links.map((id) => byId[id]).filter(Boolean);
+    $("#detail").innerHTML = `
+      <span class="chip ${d.status[1]}">${d.status[0]}</span>
+      <h3 class="lib-title">${d.type} · ${d.ref}</h3>
+      <p class="lib-who">${d.who}</p>
+      <div class="lib-path"><span>${d.desk}</span><span>${d.type}</span><span>${d.who}</span><span>${month(d)}</span></div>
+      <p class="mono lib-file">${fileName(d)}</p>
+      <dl class="lib-facts">
+        <div><dt>Date</dt><dd>${new Date(d.date + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</dd></div>
+        ${d.amt ? `<div><dt>Amount</dt><dd>${d.amt}</dd></div>` : ""}
+        ${d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
+        <div><dt>Came from</dt><dd>${d.src}</dd></div>
+      </dl>
+      <h4 class="lib-h4">Belongs with</h4>
+      ${linked.length ? `<ul class="lib-links">${linked.map((l) => `<li><button data-id="${l.id}"><b>${l.type} · ${l.ref}</b><small>${l.who}</small></button></li>`).join("")}</ul>` : `<p class="lib-hint">No related papers yet.</p>`}
+      <p class="lib-hint">Kagoj named and filed this, read its facts and linked it. The original file is never changed.</p>`;
+  }
+
+  function render() { buildTree(); renderList(); renderDetail(); }
+  $("#tree").addEventListener("click", (e) => {
+    const b = e.target.closest(".lt-row"); if (!b) return;
+    path = b.dataset.p ? b.dataset.p.split("|") : []; render();
+  });
+  const pick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; renderList(); renderDetail(); };
+  $("#list").addEventListener("click", pick);
+  $("#detail").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; const d = byId[b.dataset.id]; path = []; q = ""; $("#q").value = ""; sel = d.id; render(); });
+  $("#q").addEventListener("input", (e) => { q = e.target.value.trim(); renderList(); });
+  sel = "b1"; render();
+}
+</script>
+</body>
+</html>

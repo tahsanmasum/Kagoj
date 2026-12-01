@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="tenders" data-title="Procurement" data-crumb="Tenders and quotations">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Procurement</h2><p>Tenders and requests for quotation, read and turned into a checklist. You decide whether to bid.</p></div>
+    </div>
+    <div class="split">
+      <div class="grid">
+        <section class="card">
+          <div class="card-head"><div><h2>Open tenders</h2><p>Pulled from the connected mailbox</p></div></div>
+          <div class="table-wrap">
+            <table class="t">
+              <thead><tr><th>Tender</th><th>Closes</th><th>Ready</th></tr></thead>
+              <tbody>
+                <tr class="best"><td class="sup"><b>Sewing thread, Lot 2</b><small>Meghna Export Processing Co. · IFT-MEPC-2026-118</small></td><td style="white-space:nowrap">9 Dec, 12:00</td><td><span class="chip chip-warn">4 of 6</span></td></tr>
+                <tr><td class="sup"><b>Packaging cartons, 3 months</b><small>RFQ-0047</small></td><td style="white-space:nowrap">5 Dec, 17:00</td><td><span class="chip chip-pass">5 of 5</span></td></tr>
+                <tr><td class="sup"><b>Hang tags and labels</b><small>RFQ-0051</small></td><td style="white-space:nowrap">14 Dec, 12:00</td><td><span class="chip chip-dim">Not started</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2>Quotation comparison · Carton 5-ply, 60×40×40</h2><p>Three supplier quotes, same item. Kagoj compares; you pick.</p></div></div>
+          <div class="table-wrap">
+            <table class="t">
+              <thead><tr><th>Supplier</th><th class="num">Rate</th><th class="num">Delivery</th><th>Payment</th><th>VAT</th><th></th></tr></thead>
+              <tbody>
+                <tr class="best"><td>Shapla Cartons Ltd</td><td class="num">৳88.00</td><td class="num">7 days</td><td>30 days credit</td><td>Included</td><td><span class="chip chip-pass">Lowest complete</span></td></tr>
+                <tr><td>Nodi Trims &amp; Packaging</td><td class="num">৳86.50</td><td class="num">12 days</td><td>Advance</td><td class="why">Not stated</td><td><span class="chip chip-warn">Missing VAT</span></td></tr>
+                <tr><td>Rupali Poly Pack</td><td class="num">৳93.00</td><td class="num">5 days</td><td>15 days credit</td><td>Included</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample data — fictional suppliers and buyer</span></div>
+        </section>
+      </div>
+      <section class="card card-pad sticky">
+        <span class="chip chip-info">Tender</span>
+        <h3 style="font-family:var(--font-display);font-size:22px;font-weight:600;margin-top:10px">Sewing thread, Lot 2</h3>
+        <p style="color:var(--dim);font-size:13px;margin:4px 0 16px">Meghna Export Processing Co. · 14 pages</p>
+        <div style="display:flex;gap:18px;align-items:flex-end;margin-bottom:18px">
+          <div><div class="countdown">11 days</div><small style="color:var(--dim)">until 9 Dec 2026, 12:00</small></div>
+        </div>
+        <dl class="facts">
+          <dt>Quantity</dt><dd>12,000 cones, 40/2</dd>
+          <dt>Tender security</dt><dd>2% of quoted value, pay order</dd>
+          <dt>Eligibility</dt><dd>3 years of thread supply; trade licence; VAT registration</dd>
+          <dt>Submit to</dt><dd>Procurement Cell, sealed envelope</dd>
+        </dl>
+        <div class="sec-title">Documents needed</div>
+        <ul class="checklist">
+          <li><span class="ck-ic ok">✓</span>Trade licence<small style="color:var(--dim)">on file</small></li>
+          <li><span class="ck-ic ok">✓</span>TIN certificate<small style="color:var(--dim)">on file</small></li>
+          <li><span class="ck-ic ok">✓</span>VAT registration (BIN)<small style="color:var(--dim)">on file</small></li>
+          <li><span class="ck-ic ok">✓</span>Past supply records, 3 years<small style="color:var(--dim)">on file</small></li>
+          <li><span class="ck-ic no">!</span>Bank solvency certificate<small style="color:var(--fail)">missing</small></li>
+          <li><span class="ck-ic no">!</span>Tender security pay order<small style="color:var(--fail)">missing</small></li>
+        </ul>
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-sm" data-v1="Assigned to you. In the full build this is saved and shown on the dashboard.">Assign to me</button>
+          <button class="btn btn-quiet btn-sm" data-v1="Marked as not bidding. In the full build the reason is kept in the audit trail.">Not bidding</button>
+        </div>
+        <p class="hint" style="margin-top:12px">Kagoj lists what the tender asks for. It doesn’t judge legal eligibility — a person does.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="upload" data-title="Upload" data-crumb="Bills and purchase orders">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Upload supplier bills</h2><p>Photos, scans or PDFs. Kagoj reads them on this computer — nothing is sent anywhere.</p></div>
+    </div>
+
+    <div class="grid g-2">
+      <section class="card" aria-labelledby="h-bills">
+        <div class="card-head"><div><h2 id="h-bills">Bills</h2><p>One file per bill</p></div></div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="limits">
+          <span class="drop-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+          <b>Drop bills here, or click to choose</b>
+          <span>PDF, JPG or PNG · phone photos are fine if the whole bill is in frame</span>
+        </label>
+        <div class="limits" id="limits"><span>Max 10 MB per file</span><span>Max 5 pages</span><span>Bangla, English or mixed</span></div>
+        <ul class="files" id="files" style="margin-top:16px"></ul>
+        <div class="up-actions">
+          <button class="btn btn-ghost" id="clear" hidden>Clear</button>
+          <button class="btn btn-primary" id="start" disabled>Check bills</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-run">
+        <div class="card-head"><div><h2 id="h-run">What happens next</h2><p id="runSub">Each bill goes through these steps</p></div></div>
+        <ol class="pipe" id="pipe">
+          <li data-s="0"><span class="pi"></span><div>Check the file<small>Real file type, size, page count. Original stored read-only.</small></div><span class="t"></span></li>
+          <li data-s="1"><span class="pi"></span><div>Read the bill<small>Text layer for digital PDFs; clean-up + Bangla/English OCR for scans.</small></div><span class="t"></span></li>
+          <li data-s="2"><span class="pi"></span><div>Pull fields &amp; lines<small>12 header fields and the line-item table, each with its source.</small></div><span class="t"></span></li>
+          <li data-s="3"><span class="pi"></span><div>Run 10 checks<small>Maths, VAT, BIN, dates, duplicates, purchase order.</small></div><span class="t"></span></li>
+          <li data-s="4"><span class="pi"></span><div>Ready for review<small>A person confirms and approves.</small></div><span class="t"></span></li>
+        </ol>
+        <p class="sim-note" id="simNote">Round 1 mockup: pressing <b>Check bills</b> plays a simulation of these steps. Your file is not read, uploaded or stored.</p>
+        <div class="up-actions"><a class="btn btn-primary" id="openReview" href="review.html" hidden>Open the sample result →</a></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px" aria-labelledby="h-po">
+      <div class="card-head">
+        <div><h2 id="h-po">Purchase-order register <span class="chip chip-v1" style="margin-left:6px;vertical-align:middle">import in v1 build</span></h2><p>Kagoj checks every bill against your open POs (rules R09 and R10). Export them from your ERP or Excel with these columns.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-quiet btn-sm" id="tpl">Download CSV template</button>
+          <button class="btn btn-primary btn-sm" aria-disabled="true" data-v1="PO register import arrives in the v1 build (Dec 11–20). The template download works now.">Import CSV / Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>po_no</th><th>supplier_bin</th><th>item</th><th class="num">qty</th><th>unit</th><th class="num">rate</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">PO-2611-047</td><td class="mono">0045872130102</td><td>Poly bag 12×16</td><td class="num">10000</td><td>pcs</td><td class="num">2.50</td></tr>
+            <tr><td class="mono">PO-2611-047</td><td class="mono">0045872130102</td><td>Carton 5-ply 60×40×40</td><td class="num">800</td><td>pcs</td><td class="num">88.00</td></tr>
+            <tr><td class="mono">PO-2611-047</td><td class="mono">0045872130102</td><td>Hang tag, printed</td><td class="num">12000</td><td>pcs</td><td class="num">1.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Example rows — sample data</span></div>
+    </section>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script src="../js/upload.js"></script>
+</body>
+</html>

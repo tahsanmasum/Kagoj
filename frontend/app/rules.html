@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="rules" data-title="Rules" data-crumb="What Kagoj checks on every bill">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>The 10 checks</h2><p>Turn checks on or off, set tolerances and decide what blocks approval. Kagoj checks arithmetic and formats — it does not give legal or tax verdicts.</p></div>
+      <button class="btn btn-primary" aria-disabled="true" data-v1="Saving rule settings arrives in the v1 build (Dec 11–20). You can try the controls now.">Save changes <span class="chip chip-v1" style="margin-left:4px">v1</span></button>
+    </div>
+    <section class="card" id="rules"></section>
+    <p class="hint" style="margin-top:12px"><b>Block</b> = can only be approved with a written reason. <b>Warn</b> = shown to the reviewer, doesn't block. Any value below the confidence threshold must be confirmed by a person regardless of these settings.</p>
+    <section class="card card-pad" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px"><b>Confidence threshold</b><p style="margin:2px 0 0;color:var(--muted);font-size:13px">Fields read below this confidence are marked <i>Needs confirmation</i>.</p></div>
+      <div class="unit" style="width:120px"><input class="input" id="thr" type="number" min="50" max="99" value="80" aria-label="Confidence threshold percent"><em>%</em></div>
+    </section>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+(function () {
+  const R = [
+    ["R01", "Required fields present", "Supplier name, supplier BIN, invoice no, date, grand total", null, "block"],
+    ["R02", "Supplier BIN format", "13 digits; legacy 9/11-digit numbers warn", null, "block"],
+    ["R03", "Invoice date sane", "Valid, not in the future, not older than", ["90", "days"], "warn"],
+    ["R04", "Line maths", "qty × rate = line amount, tolerance", ["1", "৳"], "block"],
+    ["R05", "Subtotal", "Sum of lines = subtotal, tolerance", ["1", "৳"], "block"],
+    ["R06", "VAT arithmetic", "VAT = subtotal × default rate (override per supplier)", ["15", "%"], "block"],
+    ["R07", "Grand total", "Subtotal + VAT − discount = total, tolerance", ["1", "৳"], "block"],
+    ["R08", "Duplicate bill", "Same supplier BIN + invoice no already received", null, "block"],
+    ["R09", "PO exists", "PO ref in register and supplier BIN matches", null, "block"],
+    ["R10", "Within PO", "Billed rate ≤ PO rate + allowance; qty ≤ PO open qty", ["0", "%"], "block"],
+  ];
+  const host = document.getElementById("rules");
+  host.innerHTML = R.map(([id, name, desc, param, sev]) => `
+    <div class="rule-row" data-id="${id}">
+      <span class="rid">${id}</span>
+      <div><b>${name}</b><p>${desc}</p></div>
+      <div class="rp-param">${param ? `<div class="unit"><input class="input" type="number" value="${param[0]}" aria-label="${name} setting"><em>${param[1]}</em></div>` : '<span style="color:var(--dim);font-size:12.5px">No setting</span>'}</div>
+      <div class="rp-sev"><select class="input" aria-label="${name} severity"><option value="block" ${sev === "block" ? "selected" : ""}>Block</option><option value="warn" ${sev === "warn" ? "selected" : ""}>Warn</option></select></div>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Enable ${name}"></button>
+    </div>`).join("");
+  host.querySelectorAll(".switch").forEach(sw => sw.addEventListener("click", () => {
+    const on = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", String(on));
+    sw.closest(".rule-row").classList.toggle("off", !on);
+  }));
+})();
+</script>
+</body>
+</html>

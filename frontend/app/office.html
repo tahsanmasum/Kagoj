@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office & manager · Kagoj</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("kagoj-theme")}catch(e){}if(t!=="light"&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app" data-page="office" data-title="Office" data-crumb="Letters and notices">
+<main class="main">
+  <div class="content page-enter">
+    <div class="page-intro">
+      <div><h2>Letters</h2><p>Notices and letters, filed by sender and due date. Kagoj drafts the reply in Bangla or English; you edit and send.</p></div>
+    </div>
+    <div class="split">
+      <section class="card">
+        <div class="card-head"><div><h2>Waiting for a reply</h2><p>2 due this week</p></div></div>
+        <div class="letter-list" id="letters" role="listbox" aria-label="Letters"></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><span class="sample-note">Sample letters — fictional senders</span></div>
+      </section>
+      <section class="card card-pad sticky" aria-live="polite">
+        <span class="chip t-letter" id="lType">Letter</span>
+        <h3 class="letter-title" id="lTitle"></h3>
+        <p class="letter-sum" id="lSum"></p>
+        <dl class="letter-meta" id="lMeta"></dl>
+        <div class="seg lang-seg" role="group" aria-label="Draft language">
+          <button aria-pressed="true" data-l="bn">বাংলা</button><button aria-pressed="false" data-l="en">English</button>
+        </div>
+        <div class="draft bn" id="draft" contenteditable="true" spellcheck="false" aria-label="Reply draft"></div>
+        <p class="hint">Drafted by the free AI model on this computer. Edit it here; nothing is sent until you press Send.</p>
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-sm" data-v1="Sending works in the full build: it goes from your own mailbox, only when you press it.">Send reply</button>
+          <button class="btn btn-quiet btn-sm" id="copy">Copy text</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+<script>
+{
+  const L = [
+    { id: "1125", type: "Letter", from: "Area Inspector (sample)", subj: "পরিদর্শন সংক্রান্ত চিঠি / Inspection visit notice", due: "3 Dec", dueCls: "chip-warn", got: "28 Nov",
+      sum: "Asks us to confirm the visit date and name a contact person by 3 Dec.",
+      bn: "বরাবর,\nএরিয়া ইন্সপেক্টর\n\nবিষয়: পরিদর্শনের তারিখ নিশ্চিতকরণ (সূত্র: ১১২৫)\n\nজনাব,\nআপনার পত্রের প্রেক্ষিতে জানাচ্ছি যে প্রস্তাবিত তারিখে পরিদর্শনের জন্য আমরা প্রস্তুত থাকব। যোগাযোগের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি: প্রশাসনিক কর্মকর্তা, ফোন: ০১৭০০-০০০০০০।\n\nধন্যবাদান্তে,\nডেমো নিট কম্পোজিট লিমিটেড",
+      en: "To\nThe Area Inspector\n\nSubject: Confirming the inspection visit (ref. 1125)\n\nDear Sir/Madam,\nFollowing your letter, we confirm that we will be ready for the inspection on the proposed date. Contact person: Administrative Officer, phone 01700-000000.\n\nYours sincerely,\nDemo Knit Composite Ltd" },
+    { id: "BA-77", type: "Email", from: "Buyer compliance team (sample)", subj: "Social audit schedule, week of 8 Dec", due: "5 Dec", dueCls: "chip-warn", got: "29 Nov",
+      sum: "The buyer proposes an audit on 9 or 10 Dec and asks which day suits us and who will attend.",
+      bn: "প্রিয় কমপ্লায়েন্স টিম,\n\nঅডিটের প্রস্তাবের জন্য ধন্যবাদ। আমাদের জন্য ১০ ডিসেম্বর সুবিধাজনক। আমাদের পক্ষ থেকে উপস্থিত থাকবেন কমপ্লায়েন্স ম্যানেজার ও এইচআর ম্যানেজার।\n\nশুভেচ্ছান্তে,\nডেমো নিট কম্পোজিট লিমিটেড",
+      en: "Dear Compliance Team,\n\nThank you for the proposed audit dates. 10 December suits us. Our Compliance Manager and HR Manager will attend.\n\nBest regards,\nDemo Knit Composite Ltd" },
+    { id: "FS-2026", type: "Letter", from: "Fire Service office (sample)", subj: "ফায়ার লাইসেন্স নবায়ন / Fire licence renewal", due: "15 Dec", dueCls: "chip-dim", got: "25 Nov",
+      sum: "Reminds us that the fire licence expires on 31 Dec and lists the documents for renewal.",
+      bn: "বরাবর,\nউপ-সহকারী পরিচালক\n\nবিষয়: ফায়ার লাইসেন্স নবায়নের আবেদন\n\nজনাব,\nআপনার স্মারকের প্রেক্ষিতে আমরা প্রয়োজনীয় কাগজপত্রসহ ১৫ ডিসেম্বরের মধ্যে নবায়নের আবেদন জমা দেব।\n\nধন্যবাদান্তে,\nডেমো নিট কম্পোজিট লিমিটেড",
+      en: "To\nThe Deputy Assistant Director\n\nSubject: Application to renew the fire licence\n\nDear Sir/Madam,\nFollowing your reminder, we will submit the renewal application with the required documents by 15 December.\n\nYours sincerely,\nDemo Knit Composite Ltd" },
+  ];
+  let cur = 0, lang = "bn";
+  const list = document.getElementById("letters"), d = document.getElementById("draft");
+  list.innerHTML = L.map((x, i) => `<button class="letter-row" role="option" data-i="${i}"><span class="lr-main"><b>${x.subj}</b><small>${x.from} · received ${x.got}</small></span><span class="chip ${x.dueCls}">Due ${x.due}</span></button>`).join("");
+  function show(i) {
+    cur = i; const x = L[i];
+    list.querySelectorAll(".letter-row").forEach((r, j) => r.setAttribute("aria-selected", String(j === i)));
+    document.getElementById("lType").textContent = x.type;
+    document.getElementById("lTitle").textContent = x.subj;
+    document.getElementById("lSum").textContent = x.sum;
+    document.getElementById("lMeta").innerHTML = `<div><dt>From</dt><dd>${x.from}</dd></div><div><dt>Reference</dt><dd class="mono">${x.id}</dd></div><div><dt>Reply by</dt><dd>${x.due}</dd></div>`;
+    set(lang);
+  }
+  function set(l) { lang = l; d.textContent = L[cur][l]; d.classList.toggle("bn", l === "bn"); }
+  list.addEventListener("click", (e) => { const r = e.target.closest(".letter-row"); if (r) show(+r.dataset.i); });
+  document.querySelectorAll(".lang-seg button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".lang-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    set(b.dataset.l);
+  }));
+  show(0);
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(d.textContent); Kagoj.toast("Draft copied."); }
+    catch (e) { Kagoj.toast("Couldn't copy here. Select the text and copy it."); }
+  });
+}
+</script>
+</body>
+</html>
